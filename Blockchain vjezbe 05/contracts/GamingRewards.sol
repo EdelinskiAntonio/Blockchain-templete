@@ -112,6 +112,11 @@
          );
 
          require(
+    administrator != address(0),
+    "Neispravna adresa"
+);
+
+         require(
              !_administratori[administrator],
              "Vec si administrator"
          );
