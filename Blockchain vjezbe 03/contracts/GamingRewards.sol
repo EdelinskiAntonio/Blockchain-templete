@@ -83,10 +83,7 @@
          );
 
          // Maksimalni iznos je 50 GPTS
-         require(
-             iznos <= 50,
-             "Iznos prelazi 50 GPTS"
-         );
+         require(iznos <= 50,"Iznos prelazi 50 GPTS");
 
          // Ukupna kolicina ne smije prijeci 100000
          require(

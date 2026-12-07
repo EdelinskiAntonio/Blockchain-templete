@@ -848,14 +848,12 @@ i IGamingRewardsModul.
 
 **Broj pripremljenih testova:** 31.
 
-**Status kompajliranja:** Potrebno potvrditi.
+**Status kompajliranja:** Uspješno.
 
-**Status testiranja:** Potrebno potvrditi.
+**Status testiranja:** 31/31 uspješnih testova.
 
-**Status mutacijske provjere:** Potrebno potvrditi.
+**Status mutacijske provjere:** Uspješno.
 
-**Status lokalne objave:** Potrebno potvrditi.
+**Status lokalne objave:** Uspješno.
 
-**Sljedeći korak:** Uspješno izvršiti kompajliranje,
-automatizirane testove, mutacijsku provjeru i lokalnu
-objavu te zapisati stvarne rezultate u DNEVNIK.md.
+**Status Vježbe 4:** Dovršena.

@@ -75,14 +75,31 @@ Za izradu rješenja korištena je prethodna specifikacija Gaming Rewards. Testov
 
 U prvoj verziji konfiguracije AI je uvezao defineConfig iz "hardhat", umjesto iz "hardhat/config", kako je navedeno u uputama vježbe. Import je potrebno ispraviti prije kompajliranja.
 
+### Rezultati testiranja
+
+- Broj testova: 31
+- Uspješni testovi: 31
+- Neuspješni testovi: 0
+
 ### Mutacijska provjera
 
-- Odabrana provjera: maksimalna pojedinačna dodjela od 50 GPTS.
-- Poruka greške: `Iznos prelazi 50 GPTS`.
-- Očekivani neuspješni test: K6: Prevelika dodjela.
-- Rezultat prije uklanjanja provjere: [upiši rezultat]
-- Rezultat nakon uklanjanja provjere: [upiši rezultat]
-- Rezultat nakon vraćanja provjere: [upiši rezultat]
+- Odabrani kriterij: K6
+- Uklonjena require provjera maksimalne dodjele od 50 GPTS.
+- Poruka greške: "Iznos prelazi 50 GPTS".
+
+| Stanje ugovora | Uspješni | Neuspješni |
+|---|---:|---:|
+| Originalni ugovor | 31 | 0 |
+| Uklonjen require | 30 | 1 |
+| Vraćen require | 31 | 0 |
+
+Neuspješni test: K6: Prevelika dodjela.
+
+Mutacijska provjera uspješno je pokazala da test
+prepoznaje neispravno ponašanje pametnog ugovora.
+Nakon vraćanja originalne provjere svi testovi
+ponovno prolaze.
+
 
 ### Zaključak
 

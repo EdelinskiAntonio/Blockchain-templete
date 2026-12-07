@@ -61,6 +61,14 @@
   "@openzeppelin/contracts@5.6.1/access/Ownable.sol": {
     "../utils/Context.sol": ".deps/npm/@openzeppelin/contracts@5.6.1/utils/Context.sol"
   },
+  "contracts/MockTrgovina.sol": {
+    "__sources__": {
+      "contracts/MockTrgovina.sol": {
+        "content": "// SPDX-License-Identifier: MIT\r\npragma solidity ^0.8.24;\r\n\r\ninterface ITokenZaTest {\r\n    function spaliZaKupnju(\r\n        address kupac,\r\n        uint256 iznos\r\n    ) external;\r\n}\r\n\r\ncontract MockTrgovina {\r\n\r\n    function spali(\r\n        address token,\r\n        address kupac,\r\n        uint256 iznos\r\n    ) external {\r\n        ITokenZaTest(token).spaliZaKupnju(kupac, iznos);\r\n    }\r\n}",
+        "file": "contracts/MockTrgovina.sol"
+      }
+    }
+  },
   "@openzeppelin/contracts@5.6.1/token/ERC20/extensions/IERC20Metadata.sol": {
     "../IERC20.sol": ".deps/npm/@openzeppelin/contracts@5.6.1/token/ERC20/IERC20.sol"
   },
