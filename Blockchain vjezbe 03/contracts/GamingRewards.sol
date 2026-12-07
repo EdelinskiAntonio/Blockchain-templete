@@ -84,7 +84,7 @@
 
          // Maksimalni iznos je 50 GPTS
          require(
-             iznos <= MAX_DODJELA,
+             iznos <= 50,
              "Iznos prelazi 50 GPTS"
          );
 

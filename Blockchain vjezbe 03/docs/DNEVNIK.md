@@ -50,3 +50,40 @@ Odluke AI kritičara ne zatvaraju sva pitanja iz specifikacije. Posebno još tre
 ### Status
 
 Pregled je dovršen, a prihvaćene izmjene su pripremljene za specifikaciju. **Solidity sučelja, implementacija i testovi u Remix VM-u još nisu napravljeni**; rezultate testiranja treba naknadno upisati u dnevnik.
+
+
+## Vježba 4: testovi
+
+### Prompt
+
+Pomozi mi riješiti ovaj zadatak (Vježba 4 — Hardhat, testovi i lokalna mreža).
+
+Za izradu rješenja korištena je prethodna specifikacija Gaming Rewards. Testovi su pripremljeni za Hardhat 3, JavaScript ESM, Mocha, Chai i ethers v6.
+
+### Rezultati
+
+- Naziv ugovora: GamingRewards
+- Naziv tokena: Gaming Points (GPTS)
+- Broj pripremljenih testova: 31
+- Broj uspješnih testova: [upiši rezultat]
+- Broj neuspješnih testova: [upiši rezultat]
+- Datoteka: `test/GamingRewards.test.js`
+- Za provjeru ovlaštenog spaljivanja korišten je pomoćni ugovor MockTrgovina.
+- Kriteriji koji zahtijevaju implementaciju modula trgovine nisu u cijelosti testirani.
+
+### Greška AI-ja koju sam uočio
+
+U prvoj verziji konfiguracije AI je uvezao defineConfig iz "hardhat", umjesto iz "hardhat/config", kako je navedeno u uputama vježbe. Import je potrebno ispraviti prije kompajliranja.
+
+### Mutacijska provjera
+
+- Odabrana provjera: maksimalna pojedinačna dodjela od 50 GPTS.
+- Poruka greške: `Iznos prelazi 50 GPTS`.
+- Očekivani neuspješni test: K6: Prevelika dodjela.
+- Rezultat prije uklanjanja provjere: [upiši rezultat]
+- Rezultat nakon uklanjanja provjere: [upiši rezultat]
+- Rezultat nakon vraćanja provjere: [upiši rezultat]
+
+### Zaključak
+
+Mutacijska provjera služi za dokazivanje da automatizirani testovi prepoznaju neispravno ponašanje pametnog ugovora. Uklanjanjem provjere maksimalne dodjele očekuje se pad testa K6.

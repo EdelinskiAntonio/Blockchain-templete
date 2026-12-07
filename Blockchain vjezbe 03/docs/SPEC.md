@@ -517,67 +517,242 @@ Implementacija treba poštovati ugovorene potpise, točne poruke grešaka i nasl
 
 Standardne tehničke odluke koje ne mijenjaju poslovna pravila provjeravaju se pri kompajliranju i testiranju.
 
+
 ## Sljedivost
 
-Ova tablica povezuje funkcije pametnih ugovora Gaming Rewards s kriterijima prihvaćanja iz specifikacije.
+Ova tablica povezuje funkcije pametnih ugovora Gaming Rewards
+s kriterijima prihvaćanja iz specifikacije i automatiziranim
+Hardhat testovima.
+
+Testovi tokena nalaze se u datoteci:
+
+`test/GamingRewards.test.js`
+
+Svaki test definiran je pomoću funkcije `it()`, a njegov naziv
+započinje oznakom pripadajućeg kriterija prihvaćanja.
+
+### Oznake sljedivosti
+
+- K1–K41: oznake kriterija prihvaćanja.
+- Oznaka K u stupcu Test upućuje na puni naziv testa
+  u tablici automatiziranih testova.
+- (*) djelomično pokriven kriterij na razini tokena.
+- Buduća vježba: kriterij zahtijeva implementaciju modula trgovine.
 
 ### Sučelje IGamingRewardsToken
 
-| Funkcija | Kriteriji |
-|---|---|
-| `name()` | K1 |
-| `symbol()` | K1 |
-| `decimals()` | K1 |
-| `totalSupply()` | K3, K13, K16, K17, K18, K24, K36 |
-| `balanceOf(address)` | K3, K4, K7, K8, K13, K14, K15, K18, K27 |
-| `transfer(address,uint256)` | K7 |
-| `transferFrom(address,address,uint256)` | K8 |
-| `approve(address,uint256)` | K19 |
-| `allowance(address,address)` | K19 |
-| `owner()` | K28, K29 |
-| `transferOwnership(address)` | K28 |
-| `renounceOwnership()` | K29 |
-| `dodijeliBodove(address,uint256)` | K3, K4, K5, K6, K16, K17, K25, K36 |
-| `dodajAdministratora(address)` | K2, K9, K21 |
-| `ukloniAdministratora(address)` | K10, K26 |
-| `jeAdministrator(address)` | K2, K10, K21, K26 |
-| `postaviTrgovinu(address)` | K23, K30, K31, K38, K41 |
-| `dohvatiTrgovinu()` | K23, K30, K31, K38, K41 |
-| `spaliZaKupnju(address,uint256)` | K13, K18, K23, K35, K39, K40 |
+| Funkcija | Kriteriji | Test |
+|---|---|---|
+| `name()` | K1 | K1 |
+| `symbol()` | K1 | K1 |
+| `decimals()` | K1 | K1 |
+| `totalSupply()` | K3, K13, K16, K17, K18, K24, K36 | K3, K13*, K16, K17, K18*, K24, K36 |
+| `balanceOf(address)` | K3, K4, K7, K8, K13, K14, K15, K18, K27 | K3, K4, K7, K8, K13*, K18*, K27*; K14 i K15 u budućoj vježbi |
+| `transfer(address,uint256)` | K7 | K7 |
+| `transferFrom(address,address,uint256)` | K8 | K8 |
+| `approve(address,uint256)` | K19 | K19 |
+| `allowance(address,address)` | K19 | K19 |
+| `owner()` | K28, K29 | K28, K29 |
+| `transferOwnership(address)` | K28 | K28 |
+| `renounceOwnership()` | K29 | K29 |
+| `dodijeliBodove(address,uint256)` | K3, K4, K5, K6, K16, K17, K25, K36 | K3, K4, K5, K6, K16, K17, K25, K36 |
+| `dodajAdministratora(address)` | K2, K9, K21 | K2, K9, K21 |
+| `ukloniAdministratora(address)` | K10, K26 | K10, K26 |
+| `jeAdministrator(address)` | K2, K10, K21, K26 | K2, K10, K21, K26 |
+| `postaviTrgovinu(address)` | K23, K30, K31, K38, K41 | K23, K30, K31, K38, K41 |
+| `dohvatiTrgovinu()` | K23, K30, K31, K38, K41 | K23, K30, K31, K38, K41 |
+| `spaliZaKupnju(address,uint256)` | K13, K18, K23, K35, K39, K40 | K13*, K18*, K23, K35, K39, K40 |
 
 ### Sučelje IGamingRewardsModul
 
-| Funkcija | Kriteriji |
-|---|---|
-| `dodajNagradu(string,uint256)` | K11, K22, K37 |
-| `promijeniCijenu(uint256,uint256)` | K12, K20, K34 |
-| `dohvatiNagradu(uint256)` | K11, K12, K33 |
-| `kupiNagradu(uint256,uint256)` | K13, K14, K15, K18, K20, K27, K32 |
+| Funkcija | Kriteriji | Test |
+|---|---|---|
+| `dodajNagradu(string,uint256)` | K11, K22, K37 | Buduća vježba |
+| `promijeniCijenu(uint256,uint256)` | K12, K20, K34 | Buduća vježba |
+| `dohvatiNagradu(uint256)` | K11, K12, K33 | Buduća vježba |
+| `kupiNagradu(uint256,uint256)` | K13, K14, K15, K18, K20, K27, K32 | Buduća vježba |
+
+Implementacija modula Nagradna trgovina nije dio Vježbe 4.
+
+Kriteriji K13, K18 i K27 djelomično se provjeravaju
+na razini tokena pomoću ugovora MockTrgovina.
+Potpuna provjera kupnje zahtijeva implementaciju modula.
 
 ### Konstruktor tokena
 
-| Funkcija | Kriteriji |
-|---|---|
-| `constructor()` ugovora `GamingRewards` | K1, K24 |
+| Funkcija | Kriteriji | Test |
+|---|---|---|
+| `constructor()` ugovora `GamingRewards` | K1, K24 | K1, K24 |
 
-Konstruktor postavlja naziv i oznaku tokena, početnu ukupnu količinu od 0 GPTS te vlasnika ugovora putem `Ownable(msg.sender)`.
+Konstruktor postavlja naziv i oznaku tokena,
+početnu ukupnu količinu od 0 GPTS te vlasnika
+ugovora putem `Ownable(msg.sender)`.
 
-Konstruktor nije dio Solidity sučelja, ali je zasebno evidentiran u sljedivosti implementacije tokena.
+Početne vrijednosti tokena provjeravaju se testovima
+K1 i K24, a adresa vlasnika provjerava se u
+testovima K28 i K29.
 
 ### Sljedivost događaja
 
-| Događaj | Kriteriji |
-|---|---|
-| `Transfer` | K3, K4, K13, K17, K18 |
-| `Approval` | K19 |
-| `AdministratorDodan` | K2 |
-| `AdministratorUklonjen` | K10 |
-| `TrgovinaPostavljena` | K23, K38, K41 |
-| `NagradaDodana` | K11 |
-| `CijenaPromijenjena` | K12 |
-| `NagradaKupljena` | K13, K15, K18 |
+| Događaj | Kriteriji | Test |
+|---|---|---|
+| `Transfer` | K3, K4, K13, K17, K18 | K3, K4, K13*, K17, K18* |
+| `Approval` | K19 | K19 |
+| `AdministratorDodan` | K2 | K2 |
+| `AdministratorUklonjen` | K10 | K10 |
+| `TrgovinaPostavljena` | K23, K38, K41 | K23, K38, K41 |
+| `NagradaDodana` | K11 | Buduća vježba |
+| `CijenaPromijenjena` | K12 | Buduća vježba |
+| `NagradaKupljena` | K13, K15, K18 | Buduća vježba |
 
-Događaj `Approval` naslijeđen je iz ERC-20 standarda. K19 provjerava da zabranjeni poziv `approve` ne mijenja odobrenja i ne emitira događaj uspješnog odobravanja.
+Događaj `Approval` naslijeđen je iz ERC-20 standarda.
+Test K19 provjerava da zabranjeni poziv `approve`
+završava poništavanjem transakcije i ne mijenja allowance.
+
+Test K38 provjerava da ponovno postavljanje iste
+trgovine ne emitira novi događaj TrgovinaPostavljena.
+
+## Automatizirani testovi – Vježba 4
+
+### Razvojno okruženje
+
+| Tehnologija | Odabrana vrijednost |
+|---|---|
+| Razvojni alat | Hardhat 3 |
+| Programski jezik testova | JavaScript |
+| Sustav modula | ESM |
+| Testni framework | Mocha |
+| Biblioteka za provjere | Chai |
+| Blockchain biblioteka | ethers v6 |
+| Solidity | 0.8.24 |
+| Standard tokena | OpenZeppelin ERC-20 |
+| Lokalna mreža | Hardhat localhost |
+| Chain ID | 31337 |
+| RPC URL | `http://127.0.0.1:8545` |
+
+### Pravila testiranja
+
+- Svaki test mora biti neovisan o ostalim testovima.
+- Prije svakog testa objavljuje se svježi ugovor.
+- Za pripremu početnog stanja koristi se beforeEach().
+- Za očekivane rezultate koristi se expect().
+- Za neuspješne pozive koristi se revertedWith().
+- Poruke grešaka moraju biti identične specifikaciji.
+- Za događaje se koristi emit().withArgs().
+- Blockchain brojevi uspoređuju se kao BigInt.
+- Svaki naziv testa počinje oznakom kriterija.
+- Ugovor se ne mijenja radi prilagodbe pogrešnom testu.
+
+### Tablica automatiziranih testova
+
+| Kriterij | Naziv testa | Pokrivenost |
+|---|---|---|
+| K1 | K1: Podaci tokena | Potpuna |
+| K2 | K2: Dodavanje administratora | Potpuna |
+| K3 | K3: Dodjela bodova | Potpuna |
+| K4 | K4: Maksimalna dodjela | Potpuna |
+| K5 | K5: Neovlastena dodjela | Potpuna |
+| K6 | K6: Prevelika dodjela | Potpuna |
+| K7 | K7: Zabranjeni transfer | Potpuna |
+| K8 | K8: Zabranjeni transferFrom | Potpuna |
+| K9 | K9: Neovlasteno dodavanje administratora | Potpuna |
+| K10 | K10: Uklanjanje administratora | Potpuna |
+| K11 | Nije implementiran | Modul trgovine |
+| K12 | Nije implementiran | Modul trgovine |
+| K13 | K13: Smanjenje salda i ukupne kolicine | Djelomična |
+| K14 | Nije implementiran | Modul trgovine |
+| K15 | Nije implementiran | Modul trgovine |
+| K16 | K16: Prekoracenje ukupne kolicine | Potpuna |
+| K17 | K17: Izdavanje nakon spaljivanja | Potpuna |
+| K18 | K18: Ovlasteno spaljivanje | Djelomična |
+| K19 | K19: Zabranjeni approve | Potpuna |
+| K20 | Nije implementiran | Modul trgovine |
+| K21 | K21: Ponovno dodavanje administratora | Potpuna |
+| K22 | Nije implementiran | Modul trgovine |
+| K23 | K23: Zamjena trgovine | Potpuna |
+| K24 | K24: Pocetna kolicina | Potpuna |
+| K25 | K25: Izdavanje 0 GPTS | Potpuna |
+| K26 | K26: Uklanjanje nepostojeceg administratora | Potpuna |
+| K27 | K27: Gubitak aktivnog clanstva | Djelomična |
+| K28 | K28: Zabranjeni transferOwnership | Potpuna |
+| K29 | K29: Zabranjeni renounceOwnership | Potpuna |
+| K30 | K30: Registracija nulte trgovine | Potpuna |
+| K31 | K31: Registracija obicnog novcanika | Potpuna |
+| K32 | Nije implementiran | Modul trgovine |
+| K33 | Nije implementiran | Modul trgovine |
+| K34 | Nije implementiran | Modul trgovine |
+| K35 | K35: Neovlasteni poziv spaljivanja | Potpuna |
+| K36 | K36: Izdavanje tokena nultoj adresi | Potpuna |
+| K37 | Nije implementiran | Modul trgovine |
+| K38 | K38: Ponovna registracija iste trgovine | Potpuna |
+| K39 | K39: Spaljivanje iznosa 0 | Potpuna |
+| K40 | K40: Spaljivanje s nulte adrese kupca | Potpuna |
+| K41 | K41: Dogadaj registracije trgovine | Potpuna |
+
+### Pomoćni ugovor MockTrgovina
+
+Za testiranje ovlaštenog spaljivanja izrađen je pomoćni
+pametni ugovor:
+
+`contracts/MockTrgovina.sol`
+
+MockTrgovina omogućuje pozivanje funkcije
+`spaliZaKupnju(address,uint256)` iz adrese pametnog
+ugovora registriranog kao ovlaštena trgovina.
+
+Koristi se za provjeru:
+
+- Ovlaštenog spaljivanja tokena.
+- Smanjenja salda korisnika.
+- Smanjenja ukupne količine tokena.
+- Ponovnog izdavanja nakon spaljivanja.
+- Zamjene ovlaštene trgovine.
+- Neovlaštenih pokušaja spaljivanja.
+- Spaljivanja neispravnog iznosa.
+- Spaljivanja s nulte adrese kupca.
+- Registracije trgovine i pripadajućih događaja.
+
+MockTrgovina nije implementacija pravog modula trgovine.
+
+Ne provjerava nagrade, cijene, pravo kupca na kupnju
+niti emitira događaj NagradaKupljena.
+
+Koristi se isključivo u lokalnom testnom okruženju
+i ne smije se koristiti kao produkcijska trgovina.
+
+### Provjera maksimalne količine
+
+Kriteriji K16 i K17 provjeravaju ograničenje ukupne
+trenutačne količine od 100.000 GPTS.
+
+Budući da pojedinačna dodjela ne može biti veća od
+50 GPTS, koristi se pomoćna funkcija `izdajDo()`
+koja izvršava više pojedinačnih dodjela.
+
+Na taj način početno stanje priprema se korištenjem
+stvarnih funkcija tokena bez mijenjanja njegovog
+internog stanja ili poslovnih pravila.
+
+### Mutacijska provjera
+
+Za mutacijsku provjeru odabran je kriterij:
+
+**K6 – Prevelika dodjela**
+
+Privremeno se uklanja require provjera koja ograničava
+pojedinačnu dodjelu na maksimalno 50 GPTS.
+
+Očekuje se da test:
+
+`K6: Prevelika dodjela`
+
+neće proći jer ugovor više ne odbija dodjelu 51 GPTS.
+
+Nakon mutacijske provjere originalni require mora se
+vratiti, a svi testovi ponovno pokrenuti.
+
+Stvarni rezultati mutacijske provjere evidentiraju
+se u datoteci `docs/DNEVNIK.md`.
 
 ### Provjera potpunosti sljedivosti
 
@@ -591,27 +766,96 @@ Događaj `Approval` naslijeđen je iz ERC-20 standarda. K19 provjerava da zabran
 | Funkcije sučelja modula | 4 |
 | Posebno evidentiran konstruktor | 1 |
 | Događaji uključeni u sljedivost | 8 |
+| Broj pripremljenih Hardhat testova | 31 |
+| Potpuno pokriveni kriteriji | 28 |
+| Djelomično pokriveni kriteriji | 3 |
+| Kriteriji ostavljeni za modul trgovine | 10 |
+| Uspješni testovi | Upisati nakon izvršavanja |
+| Neuspješni testovi | Upisati nakon izvršavanja |
 
 ### Zaključak sljedivosti
 
-Svih **41 kriterij prihvaćanja** povezan je s najmanje jednom funkcijom, a svih **23 funkcije** iz sučelja `IGamingRewardsToken` i `IGamingRewardsModul` imaju pripadajuće kriterije.
+Svih 41 kriterij prihvaćanja povezan je s najmanje
+jednom funkcijom pametnog ugovora.
 
-Sve funkcije koje su definirane u sučeljima imaju poveznicu s barem jednim kriterijem prihvaćanja.
+Svih 23 funkcije iz sučelja IGamingRewardsToken
+i IGamingRewardsModul imaju pripadajuće kriterije.
 
-Kriteriji od K1 do K41 obuhvaćaju poslovna pravila tokena, administratorske ovlasti, prijenose, spaljivanje, registraciju trgovine te upravljanje nagradama i kupnjama.
+U Vježbi 4 pripremljen je 31 automatizirani test
+za provjeru ponašanja tokena GamingRewards.
 
-Sljedivost je potpuna na razini specifikacije i definiranih sučelja. Stvarno ponašanje funkcija provjerava se kompajliranjem i testiranjem ugovora u Remix VM-u.
+Kriteriji K13, K18 i K27 djelomično su pokriveni
+na razini tokena.
+
+Preostalih 10 kriterija zahtijeva implementaciju
+modula Nagradna trgovina i bit će testirani
+u budućoj vježbi.
+
+Stvarna ispravnost ugovora potvrđuje se uspješnim
+kompajliranjem, izvršavanjem automatiziranih testova
+i mutacijskom provjerom.
+
+## Objava na lokalnoj mreži
+
+Za objavu ugovora koristi se skripta:
+
+`scripts/deploy.js`
+
+Lokalni blockchain pokreće se naredbom:
+
+```bash
+npx hardhat node
+```
+
+Objava ugovora izvršava se u drugom terminalu:
+
+```bash
+npx hardhat run scripts/deploy.js --network localhost
+```
+
+Skripta objavljuje ugovor GamingRewards i dodjeljuje
+administratorsku ulogu drugom lokalnom testnom računu.
+
+Podaci o objavi, uključujući adresu ugovora, hash
+transakcije, broj bloka i potrošeni gas, evidentiraju
+se u datoteci `docs/DNEVNIK.md`.
 
 ---
 
-**Status:** Dovršena specifikacija nakon AI kritike, dodatnog AI intervjua i završne provjere sljedivosti.
+## Status projekta
 
-**AI kritičar:** 7 nalaza, 6 prihvaćenih i 1 odbijen (zabrana ponavljanja kupnje nije prihvaćena).
+**Vježba 3:** Specifikacija, AI kritika, Solidity
+sučelja i implementacija tokena GamingRewards.
+
+**Vježba 4:** Prijenos postojećeg tokena u Hardhat 3,
+automatizirano testiranje, mutacijska provjera
+i objava na lokalnoj mreži.
+
+**AI kritičar:** 7 nalaza, 6 prihvaćenih i 1 odbijen.
 
 **Kriteriji prihvaćanja:** K1–K41.
 
-**Solidity sučelja:** `IGamingRewardsToken` i `IGamingRewardsModul`.
+**Solidity sučelja:** IGamingRewardsToken
+i IGamingRewardsModul.
 
-**Implementacija u Vježbi 3:** `GamingRewards.sol` – samo GPTS token.
+**Implementirani token:** GamingRewards.sol.
 
-**Sljedeći korak:** Kompajlirati sučelja i token u Remixu s verzijom Solidity 0.8.24, objaviti token u Remix VM-u, provjeriti najmanje tri kriterija prihvaćanja i zapisati rezultate u `docs/DNEVNIK.md`.
+**Pomoćni testni ugovor:** MockTrgovina.sol.
+
+**Automatizirani testovi:** GamingRewards.test.js.
+
+**Skripta za objavu:** deploy.js.
+
+**Broj pripremljenih testova:** 31.
+
+**Status kompajliranja:** Potrebno potvrditi.
+
+**Status testiranja:** Potrebno potvrditi.
+
+**Status mutacijske provjere:** Potrebno potvrditi.
+
+**Status lokalne objave:** Potrebno potvrditi.
+
+**Sljedeći korak:** Uspješno izvršiti kompajliranje,
+automatizirane testove, mutacijsku provjeru i lokalnu
+objavu te zapisati stvarne rezultate u DNEVNIK.md.

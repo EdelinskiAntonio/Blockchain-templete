@@ -10,29 +10,29 @@ import * as Contracts from "./index.js";
 
 declare module "@nomicfoundation/hardhat-ethers/types" {
   interface HardhatEthersHelpers extends HardhatEthersHelpersBase {
-  getContractFactory(name: 'GamingRewards', signerOrOptions?: ethers.Signer | FactoryOptions): Promise<Contracts.GamingRewards__factory>
-getContractFactory(name: 'IGamingRewardsModul', signerOrOptions?: ethers.Signer | FactoryOptions): Promise<Contracts.IGamingRewardsModul__factory>
+  getContractFactory(name: 'IGamingRewardsModul', signerOrOptions?: ethers.Signer | FactoryOptions): Promise<Contracts.IGamingRewardsModul__factory>
 getContractFactory(name: 'IGamingRewardsToken', signerOrOptions?: ethers.Signer | FactoryOptions): Promise<Contracts.IGamingRewardsToken__factory>
 getContractFactory(name: 'ITokenZaTest', signerOrOptions?: ethers.Signer | FactoryOptions): Promise<Contracts.ITokenZaTest__factory>
 getContractFactory(name: 'MockTrgovina', signerOrOptions?: ethers.Signer | FactoryOptions): Promise<Contracts.MockTrgovina__factory>
+getContractFactory(name: 'GamingRewards', signerOrOptions?: ethers.Signer | FactoryOptions): Promise<Contracts.GamingRewards__factory>
 
-  getContractAt(name: 'GamingRewards', address: string | ethers.Addressable, signer?: ethers.Signer): Promise<Contracts.GamingRewards>
-getContractAt(name: 'IGamingRewardsModul', address: string | ethers.Addressable, signer?: ethers.Signer): Promise<Contracts.IGamingRewardsModul>
+  getContractAt(name: 'IGamingRewardsModul', address: string | ethers.Addressable, signer?: ethers.Signer): Promise<Contracts.IGamingRewardsModul>
 getContractAt(name: 'IGamingRewardsToken', address: string | ethers.Addressable, signer?: ethers.Signer): Promise<Contracts.IGamingRewardsToken>
 getContractAt(name: 'ITokenZaTest', address: string | ethers.Addressable, signer?: ethers.Signer): Promise<Contracts.ITokenZaTest>
 getContractAt(name: 'MockTrgovina', address: string | ethers.Addressable, signer?: ethers.Signer): Promise<Contracts.MockTrgovina>
+getContractAt(name: 'GamingRewards', address: string | ethers.Addressable, signer?: ethers.Signer): Promise<Contracts.GamingRewards>
 
-  deployContract(name: 'GamingRewards', signerOrOptions?: ethers.Signer | DeployContractOptions): Promise<Contracts.GamingRewards>
-deployContract(name: 'IGamingRewardsModul', signerOrOptions?: ethers.Signer | DeployContractOptions): Promise<Contracts.IGamingRewardsModul>
+  deployContract(name: 'IGamingRewardsModul', signerOrOptions?: ethers.Signer | DeployContractOptions): Promise<Contracts.IGamingRewardsModul>
 deployContract(name: 'IGamingRewardsToken', signerOrOptions?: ethers.Signer | DeployContractOptions): Promise<Contracts.IGamingRewardsToken>
 deployContract(name: 'ITokenZaTest', signerOrOptions?: ethers.Signer | DeployContractOptions): Promise<Contracts.ITokenZaTest>
 deployContract(name: 'MockTrgovina', signerOrOptions?: ethers.Signer | DeployContractOptions): Promise<Contracts.MockTrgovina>
+deployContract(name: 'GamingRewards', signerOrOptions?: ethers.Signer | DeployContractOptions): Promise<Contracts.GamingRewards>
 
-  deployContract(name: 'GamingRewards', args: any[], signerOrOptions?: ethers.Signer | DeployContractOptions): Promise<Contracts.GamingRewards>
-deployContract(name: 'IGamingRewardsModul', args: any[], signerOrOptions?: ethers.Signer | DeployContractOptions): Promise<Contracts.IGamingRewardsModul>
+  deployContract(name: 'IGamingRewardsModul', args: any[], signerOrOptions?: ethers.Signer | DeployContractOptions): Promise<Contracts.IGamingRewardsModul>
 deployContract(name: 'IGamingRewardsToken', args: any[], signerOrOptions?: ethers.Signer | DeployContractOptions): Promise<Contracts.IGamingRewardsToken>
 deployContract(name: 'ITokenZaTest', args: any[], signerOrOptions?: ethers.Signer | DeployContractOptions): Promise<Contracts.ITokenZaTest>
 deployContract(name: 'MockTrgovina', args: any[], signerOrOptions?: ethers.Signer | DeployContractOptions): Promise<Contracts.MockTrgovina>
+deployContract(name: 'GamingRewards', args: any[], signerOrOptions?: ethers.Signer | DeployContractOptions): Promise<Contracts.GamingRewards>
 
     // default types
     getContractFactory(

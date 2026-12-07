@@ -9,6 +9,7 @@ interface ITokenZaTest {
 }
 
 contract MockTrgovina {
+
     function spali(
         address token,
         address kupac,
