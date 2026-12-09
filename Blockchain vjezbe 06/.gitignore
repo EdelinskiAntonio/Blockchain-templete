@@ -1,10 +1,25 @@
+
+# Dependencies
 node_modules/
+
+# Build
 dist/
+cache/
+artifacts/
+types/
+typechain-types/
+
+# Testing
+coverage/
+
+# Environment variables
 .env
 .env.*
 !.env.example
-cache/
-artifacts/
-coverage/
-typechain-types/
+
+# Keystore
+*.keystore
+keystore/
+
+# System files
 .DS_Store
