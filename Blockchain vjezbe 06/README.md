@@ -1,50 +1,143 @@
-# Remix IDE Blank Template
 
-Welcome to your new **Remix IDE Blank Workspace**!
+# Gaming Rewards
 
-This workspace has been generated using the "Blank Template" option in Remix IDE. It starts with only minimal configuration files, giving you full control to build your project from scratch.
+Blockchain aplikacija za nagrađivanje članova
+gaming zajednice ERC-20 tokenima.
 
----
+## Vježba 6 – Objava na Sepoliji
 
-## What's Included?
+Cilj vježbe je objaviti pametni ugovor
+GamingRewards na javnoj Ethereum testnoj
+mreži Sepolia.
 
-- **`remix.config.json`**: Default Remix IDE workspace configuration.
-- **`.prettierrc.json`**: Basic Prettier formatting rules for code consistency.
+## Podaci tokena
 
-No contract files, folders, or sample code are included.
+| Svojstvo | Vrijednost |
+|---|---|
+| Naziv | Gaming Points |
+| Simbol | GPTS |
+| Standard | ERC-20 |
+| Decimale | 0 |
+| Početna količina | 0 GPTS |
+| Maksimalna količina | 100.000 GPTS |
+| Maksimalna dodjela | 50 GPTS |
+| Prijenos tokena | Zabranjen |
 
----
+## Tehnologije
 
-## Getting Started
+- Solidity 0.8.24
+- OpenZeppelin Contracts 5.x
+- Hardhat 3
+- ethers.js
+- Mocha i Chai
+- MetaMask
+- Ethereum Sepolia
 
-1. **Create Files & Folders**
+## Instalacija
 
-   - Add new Solidity files, scripts, or folders as needed for your project.
-   - You can organize your workspace structure in any way you like.
+```bash
+npm ci
+```
 
-2. **Setup Project Settings** (Optional)
+## Kompajliranje
 
-   - Modify `remix.config.json` or add additional configuration files as your project grows.
+```bash
+npx hardhat build
+```
 
-3. **Write & Compile Smart Contracts**
+## Testiranje
 
-   - Use the **Solidity Compiler** and **Deploy & Run Transactions** plugins (available in Remix IDE's left sidebar) to develop and test your contracts.
+```bash
+npx hardhat test
+```
 
-4. **(Optional) Initialize Git**
+Projekt sadrži 31 funkcionalni i četiri
+sigurnosna testa.
 
-   - If you checked "Initialize as a Git repository" during workspace creation, you can start committing your code immediately.
+## Sigurna konfiguracija
 
----
+Privatni ključ i RPC URL pohranjuju se
+u Hardhat keystore.
 
-## Useful Resources
+```bash
+npx hardhat keystore set SEPOLIA_PRIVATE_KEY
+npx hardhat keystore set SEPOLIA_RPC_URL
+```
 
-- [Remix IDE Documentation](https://remix-ide.readthedocs.io/)
-- [Solidity Language Documentation](https://docs.soliditylang.org/)
-- [Remix IDE Community Forum](https://forum.remix.ethereum.org/)
+Privatni ključ nije dio izvornog koda.
 
----
+## Objava na lokalnoj mreži
 
-Happy coding! 🚀 
+```bash
+npx hardhat node
+```
 
-_Remix IDE Team_
+U drugom terminalu:
 
+```bash
+npx hardhat run scripts/deploy.js --network localhost --build-profile default
+```
+
+## Objava na Sepoliji
+
+```bash
+npx hardhat run scripts/deploy.js --network sepolia --build-profile default
+```
+
+| Podatak | Vrijednost |
+|---|---|
+| Mreža | Sepolia |
+| Chain ID | 11155111 |
+| Adresa ugovora | UPISATI_ADRESU |
+| Transakcija objave | UPISATI_HASH |
+| Transakcija dodjele | UPISATI_HASH |
+| Verifikacija | UPISATI_STATUS |
+
+### Poveznice
+
+- Token:
+  [Etherscan](https://sepolia.etherscan.io/address/UPISATI_ADRESU)
+
+- Transakcija objave:
+  [Etherscan](https://sepolia.etherscan.io/tx/UPISATI_HASH_OBJAVE)
+
+- Prva dodjela bodova:
+  [Etherscan](https://sepolia.etherscan.io/tx/UPISATI_HASH_DODJELE)
+
+- Verificirani kod:
+  [Blockscout](https://eth-sepolia.blockscout.com/address/UPISATI_ADRESU)
+
+## Dodjela bodova
+
+```bash
+npx hardhat run scripts/dodijeli.js --network sepolia --build-profile default
+```
+
+Skripta dodjeljuje 10 GPTS odabranom članu
+i ispisuje stanje njegova računa.
+
+## Verifikacija
+
+```bash
+npx hardhat verify sourcify --network sepolia --build-profile default ADRESA_UGOVORA
+```
+
+## Dokumentacija
+
+- docs/SPEC.md – Specifikacija projekta.
+- docs/SIGURNOST.md – Sigurnosni pregled.
+- docs/DNEVNIK.md – Dnevnik Vježbe 6.
+
+## Sigurnost
+
+Tokeni se ne mogu prenositi između korisnika.
+
+Samo vlasnik i administratori mogu izdavati GPTS.
+
+Samo vlasnik može upravljati administratorima
+i registrirati ovlaštenu trgovinu.
+
+Samo registrirana trgovina može spaljivati GPTS.
+
+Privatni ključevi nikada se ne pohranjuju
+u Git repozitorij.

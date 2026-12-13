@@ -1,196 +1,76 @@
 
-# DNEVNIK – Vježba 5: Pregled koda i sigurnost
+# DNEVNIK – Vježba 6: Objava na Sepoliji
 
-**Datum:** 07.12.2026.
+**Datum:** UPISATI_DATUM
 **Projekt:** Gaming Rewards
 **Token:** Gaming Points (GPTS)
 **Pametni ugovor:** GamingRewards.sol
-**Solidity:** ^0.8.24
-**Razvojno okruženje:** Hardhat 3
-**Biblioteka:** OpenZeppelin Contracts 5.x
+**Mreža:** Ethereum Sepolia
+**Chain ID:** 11155111
 
 ---
 
 ## 1. Cilj vježbe
 
-Cilj vježbe je provesti sigurnosni pregled pametnog
-ugovora GamingRewards prije objave na javnoj testnoj
-mreži Sepolia.
+Cilj vježbe je objaviti pametni ugovor
+GamingRewards na javnoj Ethereum testnoj mreži.
 
-Vježba obuhvaća:
+Vježba obuhvaća sigurno spremanje privatnog
+ključa, objavu pametnog ugovora, dodjelu
+bodova, analizu blockchain transakcija
+i verifikaciju izvornog koda.
 
-- Pregled izvornog koda pametnog ugovora.
-- Provjeru kontrole pristupa.
-- Analizu potencijalnih sigurnosnih ranjivosti.
-- AI sigurnosni pregled.
-- Izradu sigurnosnih i napadačkih testova.
-- Čitanje privatnih varijabli iz blockchain storagea.
+## 2. Priprema razvojnog okruženja
 
-## 2. Izrađene datoteke
-
-| Datoteka | Namjena |
+| Podatak | Vrijednost |
 |---|---|
-| docs/SIGURNOST.md | Sigurnosni kontrolni popis i trijaža nalaza |
-| docs/SPEC.md | Specifikacija projekta i sljedivost testova |
-| docs/DNEVNIK.md | Evidencija postupka i rezultata |
-| test/Sigurnost.test.js | Sigurnosni testovi S1–S4 |
-| scripts/tajne.js | Čitanje blockchain storagea |
+| Solidity | 0.8.24 |
+| Hardhat | 3.x |
+| OpenZeppelin | Contracts 5.x |
+| Token | Gaming Points |
+| Simbol | GPTS |
+| Mreža | Sepolia |
+| Chain ID | 11155111 |
+| Razvojni račun | Razvoj |
+| Adresa razvojnog računa | UPISATI |
+| Početni saldo ETH | UPISATI |
 
-Zadržani su pametni ugovor, sučelja, Hardhat
-konfiguracija i funkcionalni testovi iz prethodnih
-vježbi.
+Za potrebe vježbe koristi se zaseban
+MetaMask razvojni račun.
 
----
+## 3. Tajne u keystoreu
 
-## 3. Ručni sigurnosni pregled
+Korištene konfiguracijske varijable:
 
-Pregled je proveden nad izvornim kodom ugovora
-GamingRewards.sol koji sadrži 352 retka.
+- SEPOLIA_PRIVATE_KEY
+- SEPOLIA_RPC_URL
 
-Detaljni rezultati i brojevi redaka evidentirani
-su u datoteci docs/SIGURNOST.md.
+Naredbe:
 
-### Rezultati pregleda
-
-| Oznaka | Provjera | Rezultat |
-|---|---|---|
-| P1 | Kontrola pristupa | U redu |
-| P2 | Nezaštićene funkcije | U redu |
-| P3 | Korištenje tx.origin | U redu |
-| P4 | Provjera ulaznih parametara | Problem |
-| P5 | Naslijeđene funkcije | U redu |
-| P6 | Prelijevanje brojeva | U redu |
-| P7 | Neograničene petlje | U redu |
-| P8 | Tajni i osobni podaci | U redu |
-| P9 | Događaji pri promjeni ovlasti | U redu |
-| P10 | Upravljanje vlasništvom | U redu |
-
-### Statistika
-
-- Ukupno provjera: 10
-- U redu: 9
-- Problem: 1
-- Ne odnosi se: 0
-
-### Uočeni nedostatak
-
-U funkciji dodajAdministratora, u retcima
-105–122, nije implementirana provjera nulte
-adrese administratora.
-
-Funkcija provjerava vlasničke ovlasti i
-provjerava je li adresa već administrator.
-
-Međutim, moguće je da vlasnik proslijedi
-address(0) kao adresu administratora.
-
-Predloženo poboljšanje:
-
-```solidity
-require(
-    administrator != address(0),
-    "Neispravna adresa"
-);
+```bash
+npx hardhat keystore set SEPOLIA_PRIVATE_KEY
+npx hardhat keystore set SEPOLIA_RPC_URL
+npx hardhat keystore list
 ```
 
-Navedeni nedostatak nije potvrđena sigurnosna
-ranjivost jer samo vlasnik može dodavati
-administratore.
+Privatni ključ i RPC konfiguracija pohranjuju
+se u Hardhat keystore.
 
-Postojeća specifikacija ne zabranjuje izričito
-dodavanje nulte adrese administratora.
+Datoteka hardhat.config.js koristi funkciju
+configVariable za pristup konfiguracijskim
+vrijednostima.
 
-Radi se o mogućem poboljšanju validacije
-ulaznih parametara, a ne o dokazanom napadu.
+Privatni ključ ne zapisuje se u izvorni kod,
+README, dokumentaciju ni Git repozitorij.
 
----
-
-## 4. AI sigurnosni pregledavač
-
-### Prompt za AI pregledavača
-
-Ti si revizor sigurnosti pametnih ugovora.
-Pregledaj ugovor u odnosu na specifikaciju.
-
-Za svaki nalaz navedi:
-
-- Naziv sigurnosnog problema.
-- Ozbiljnost nalaza.
-- Funkciju i broj retka.
-- Konkretan niz poziva kojim bi napadač
-  mogao iskoristiti problem.
-- Prijedlog najmanjeg potrebnog popravka.
-
-Ako nije moguće dokazati konkretan napad,
-označi nalaz kao teoretski.
-
-Ne predlaži nove funkcionalnosti.
-Ne prepisuj cijeli pametni ugovor.
-
-### Preliminarna trijaža
-
-| # | Potencijalni nalaz | Odluka | Razlog |
-|---|---|---|---|
-| N1 | Neovlašteno stjecanje administratorskih ovlasti | Odbijen | Provjera msg.sender == owner() sprječava napad. |
-| N2 | Neovlašteno uklanjanje administratora | Odbijen | Funkcija koristi onlyOwner. |
-| N3 | Zaobilaženje zabrane prijenosa | Odbijen | transfer, transferFrom i approve uvijek završavaju revertom. |
-| N4 | Neovlaštena registracija trgovine | Odbijen | postaviTrgovinu koristi onlyOwner. |
-| N5 | Reentrancy | Odbijen | Ugovor nema vanjske pozive koji omogućuju opisani ponovni ulaz. |
-| N6 | Gubitak vlasničkog ključa | Odbijen | Nemogućnost oporavka vlasništva namjerna je odluka iz SPEC.md. |
-| N7 | Čitanje private varijabli | Odbijen | Očekivano svojstvo blockchaina. |
-| N8 | Korištenje require umjesto custom errors | Odbijen | Razlika u načinu prijavljivanja greške nije sama po sebi ranjivost. |
-
-Ova tablica predstavlja preliminarnu analizu
-potencijalnih sigurnosnih problema.
-
-Nalaze neovisnog AI pregledavača potrebno
-je usporediti s ovom analizom i evidentirati
-u datoteci SIGURNOST.md.
-
-### Usporedba ručnog i AI pregleda
-
-Pregledom izvornog koda uočen je nedostatak
-provjere nulte adrese administratora.
-
-AI analiza dodatno je razmotrila potencijalne
-načine zaobilaženja kontrole pristupa,
-zabrane prijenosa i ovlasti trgovine.
-
-Konačnu usporedbu potrebno je dopuniti
-nakon neovisnog AI pregleda.
+**Status keystorea:** UPISATI
 
 ---
 
-## 5. Sigurnosni testovi
+## 4. Provjera lokalne objave
 
-Izrađena je datoteka test/Sigurnost.test.js
-s četiri dodatna sigurnosna testa.
-
-### Popis testova
-
-| Test | Opis |
-|---|---|
-| S1 | Napadač se ne može sam postaviti za administratora. |
-| S2 | Napadač ne može zaobići zabranu prijenosa. |
-| S3 | Administrator ne može neovlašteno ukloniti drugog administratora. |
-| S4 | Napadač ne može registrirati vlastitu trgovinu. |
-
-### Konkretan primjer napada – S1
-
-1. Napadač poziva dodajAdministratora sa svojom
-   adresom.
-2. Ugovor provjerava je li msg.sender vlasnik.
-3. Transakcija se odbija porukom "Samo vlasnik".
-4. Napadač pokušava sam sebi dodijeliti 50 GPTS.
-5. Transakcija se odbija porukom "Nisi ovlasten".
-6. Napadač ne postaje administrator.
-7. Saldo napadača i totalSupply ostaju nepromijenjeni.
-
-Test S1 potvrđuje da postojeća kontrola
-pristupa sprječava neovlašteno stjecanje
-administratorskih ovlasti.
-
-### Prvo izvršavanje testova
+Prije objave na Sepoliji potrebno je
+provjeriti funkcionalne i sigurnosne testove.
 
 Naredba:
 
@@ -198,226 +78,323 @@ Naredba:
 npx hardhat test
 ```
 
-Dobiveni rezultat:
-
-```text
-33 passing (8s)
-2 failing
-```
-
-| Test | Rezultat |
-|---|---|
-| S1 | Uspješan |
-| S2 | Uspješan |
-| S3 | Neuspješan zbog sintakse testa |
-| S4 | Neuspješan zbog sintakse testa |
-
-### Uočena greška AI-ja
-
-AI je prilikom izrade sigurnosnih testova
-koristio zastarjelu sintaksu:
-
-```javascript
-.to.be.reverted;
-```
-
-Poruka greške:
-
-```text
-AssertionError: The .reverted matcher has
-been deprecated. Use .revert(ethers) instead.
-```
-
-Zbog navedene greške testovi S3 i S4 nisu
-uspješno završili.
-
-Problem nije dokaz ranjivosti pametnog ugovora,
-nego nekompatibilnosti testova s novijom
-verzijom Hardhat Chai matchera.
-
-### Ispravak sigurnosnih testova
-
-Predložena je zamjena zastarjele sintakse
-preciznijom provjerom OpenZeppelin greške:
-
-```javascript
-.to.be.revertedWithCustomError(
-    token,
-    "OwnableUnauthorizedAccount"
-).withArgs(napadac.address);
-```
-
-Za poziv administratorskog računa koristi se
-admin.address kao očekivani argument greške.
-
-Funkcije ukloniAdministratora i postaviTrgovinu
-koriste modifikator onlyOwner, zbog čega
-neovlašteni pozivi trebaju rezultirati
-greškom OwnableUnauthorizedAccount.
-
-Za ovaj ispravak nije potrebno mijenjati
-pametni ugovor.
-
-### Rezultati testiranja
-
 | Podatak | Rezultat |
 |---|---|
-| Funkcionalni testovi iz Vježbe 4 | 31 |
-| Sigurnosni testovi iz Vježbe 5 | 4 |
-| Ukupan broj testova | 35 |
-| Uspješni pri prvom izvršavanju | 33 |
-| Neuspješni pri prvom izvršavanju | 2 |
+| Funkcionalni testovi | 31 |
+| Sigurnosni testovi | 4 |
+| Ukupan broj | 35 |
+| Uspješni testovi | UPISATI |
+| Neuspješni testovi | UPISATI |
 
-| Stanje | Uspješni | Neuspješni |
-|---|---:|---:|
-| Prije ispravka testova | 33 | 2 |
-| Nakon ispravka testova | Potvrditi | Potvrditi |
-
-### Sigurnosni popravci
-
-Dosadašnji rezultati nisu dokazali stvarnu
-sigurnosnu ranjivost pametnog ugovora.
-
-Ispravak sintakse testova S3 i S4 nije
-sigurnosni popravak ugovora.
-
-Ako neovisni sigurnosni pregled pronađe
-stvarnu ranjivost, potrebno je prvo napisati
-test koji pada, zatim napraviti minimalni
-popravak i ponovno pokrenuti sve testove.
-
----
-
-## 6. Na blockchainu nema tajni
-
-Izrađena je skripta scripts/tajne.js koja
-omogućuje čitanje storage slotova pametnog
-ugovora GamingRewards.
-
-Skripta je uspješno izvršena naredbom:
+Lokalna objava:
 
 ```bash
-npx hardhat run scripts/tajne.js
+npx hardhat node
 ```
 
-Za čitanje podataka korištena je funkcija:
-
-```javascript
-ethers.provider.getStorage(adresa, slot);
+```bash
+npx hardhat run scripts/deploy.js --network localhost --build-profile default
 ```
 
-Svaki storage slot sadrži 32 bajta podataka.
-
-### Raspored storage slotova
-
-| Slot | Varijabla | Vrijednost ili namjena |
-|---|---|---|
-| 0 | _balances | Početni slot mappinga salda |
-| 1 | _allowances | Početni slot mappinga odobrenja |
-| 2 | _totalSupply | Početna količina 0 GPTS |
-| 3 | _name | Gaming Points |
-| 4 | _symbol | GPTS |
-| 5 | _owner | Adresa vlasnika ugovora |
-| 6 | _administratori | Početni slot mappinga administratora |
-| 7 | _ovlastenaTrgovina | Nulta adresa prije registracije |
-
-Skripta je uspješno izvršena i dobiven je
-očekivani ispis.
-
-### Prepoznavanje vrijednosti
-
-Naziv tokena Gaming Points u heksadecimalnom
-zapisu predstavlja:
-
-`47616d696e6720506f696e7473`
-
-Naziv ima 13 bajtova, zbog čega je posljednji
-bajt kratkog Solidity string zapisa 0x1a.
-
-Simbol GPTS u heksadecimalnom zapisu predstavlja:
-
-`47505453`
-
-Simbol ima četiri bajta, zbog čega je posljednji
-bajt kratkog string zapisa 0x08.
-
-U slotu 5 nalazi se adresa vlasnika ugovora.
-Varijabla _owner deklarirana je kao private
-unutar OpenZeppelin Ownable ugovora.
-
-Konstante MAX_SUPPLY i MAX_DODJELA ne zauzimaju
-zasebne storage slotove.
-
-### Zašto private ne znači tajno?
-
-Oznaka private ograničava izravan pristup
-varijabli na razini Solidity koda, ali
-ne sprječava čitanje njezine vrijednosti
-iz blockchain storagea.
-
-### Zašto na blockchain ne spremamo tajne podatke?
-
-Podaci pohranjeni na javnom blockchainu
-dostupni su svim korisnicima.
-
-Zbog toga se u pametne ugovore ne smiju
-spremati lozinke, privatni ključevi, tajni
-kodovi ili osjetljivi osobni podaci.
-
-**Status:** Uspješno završeno.
+**Rezultat lokalne objave:** UPISATI
 
 ---
 
-## 7. Naučeni pojmovi
+## 5. Objava na Sepoliji
 
-| Pojam | Objašnjenje |
+Naredba:
+
+```bash
+npx hardhat run scripts/deploy.js --network sepolia --build-profile default
+```
+
+### Rezultati objave
+
+| Podatak | Vrijednost |
 |---|---|
-| Kontrola pristupa | Određuje tko smije izvršavati funkcije ugovora. |
-| msg.sender | Adresa neposrednog pozivatelja funkcije. |
-| tx.origin | Adresa računa koji je pokrenuo transakciju. |
-| Reentrancy | Ponovni poziv funkcije prije završetka prethodnog izvršavanja. |
-| Overflow | Prekoračenje najveće vrijednosti brojčanog tipa. |
-| Underflow | Smanjenje broja ispod minimalne vrijednosti njegova tipa. |
-| unchecked | Isključivanje automatskih provjera prelijevanja aritmetičkih operacija unutar bloka. |
-| Storage slot | Jedinica trajne pohrane veličine 32 bajta. |
-| Regresijski test | Test koji sprječava ponovno pojavljivanje otkrivene greške. |
-| Trijaža | Procjena, prihvaćanje ili odbijanje sigurnosnih nalaza. |
+| Status objave | UPISATI |
+| Adresa ugovora | UPISATI |
+| Adresa vlasnika | UPISATI |
+| Hash transakcije | UPISATI |
+| Broj bloka | UPISATI |
+| Gas Used | UPISATI |
+| Gas Price | UPISATI |
+| Transaction Fee | UPISATI |
+| Početni totalSupply | UPISATI |
 
-## 8. Zaključak
+### Poveznice
 
-U Vježbi 5 proveden je pregled izvornog koda
-pametnog ugovora GamingRewards.
+- Ugovor na Etherscanu: UPISATI
+- Transakcija objave: UPISATI
 
-Pregledom su obuhvaćene kontrole pristupa,
-ograničenja izdavanja, zabranjeni prijenosi,
-upravljanje administratorima i vlasništvom.
+### Dodavanje administratora
 
-Uočen je manji nedostatak validacije nulte
-adrese administratora, ali nije dokazana
-mogućnost neovlaštenog iskorištavanja.
+| Podatak | Vrijednost |
+|---|---|
+| Administrator | UPISATI |
+| Hash transakcije | UPISATI |
+| Gas Used | UPISATI |
+| Rezultat jeAdministrator | UPISATI |
 
-Izrađena su četiri dodatna sigurnosna testa
-za provjeru potencijalnih napada.
+---
 
-Prilikom prvog testiranja pronađena je greška
-AI-ja povezana sa zastarjelom sintaksom
-Hardhat testova.
+## 6. Dodjela bodova
 
-Skriptom tajne.js uspješno je demonstrirana
-javna dostupnost blockchain storagea.
+Izrađena je skripta scripts/dodijeli.js.
 
-## 9. Završna kontrolna lista
+Skripta koristi funkciju getContractAt
+za povezivanje s već objavljenim ugovorom.
 
-- [x] Pregled izvornog koda.
-- [x] Priprema sigurnosnog kontrolnog popisa.
-- [x] Identifikacija brojeva redaka.
-- [x] Izrada sigurnosnih testova S1–S4.
-- [x] Prvo izvršavanje testova.
-- [x] Identifikacija greške AI-ja.
-- [x] Izrada skripte tajne.js.
-- [x] Uspješno izvršavanje skripte tajne.js.
-- [x] Demonstracija čitanja storagea.
-- [x] Potvrda nalaza neovisnog AI pregledavača.
-- [x] Potvrda završnih rezultata testiranja.
-- [x] Git commit i push.
-- [x] Predaja poveznice na Merlin.
+Naredba:
+
+```bash
+npx hardhat run scripts/dodijeli.js --network sepolia --build-profile default
+```
+
+### Rezultati dodjele
+
+| Podatak | Vrijednost |
+|---|---|
+| Adresa člana | UPISATI |
+| Dodijeljena količina | 10 GPTS |
+| Početni saldo | UPISATI |
+| Završni saldo | UPISATI |
+| Total supply | UPISATI |
+| Hash transakcije | UPISATI |
+| Broj bloka | UPISATI |
+| Potrošeni gas | UPISATI |
+| Naknada | UPISATI |
+
+### Događaji u transakciji
+
+GamingRewards pri izdavanju GPTS tokena
+koristi naslijeđenu funkciju _mint.
+
+Očekivani događaj:
+
+| Podatak | Vrijednost |
+|---|---|
+| Događaj | Transfer |
+| From | 0x0000000000000000000000000000000000000000 |
+| To | Adresa člana |
+| Value | 10 |
+
+Stvarni događaj na Etherscanu: UPISATI
+
+Događaj Transfer s nulte adrese označava
+stvaranje novih tokena.
+
+Za razliku od referentnog ugovora BodoviUdruge,
+GamingRewards nema poseban događaj za razlog
+dodjele niti parametar razloga dodjele.
+
+---
+
+## 7. Analiza transakcije na Etherscanu
+
+| Polje | Značenje | Stvarna vrijednost |
+|---|---|---|
+| Status | Uspješnost transakcije | UPISATI |
+| Block | Broj bloka | UPISATI |
+| Confirmations | Broj potvrda | UPISATI |
+| From | Razvojni račun | UPISATI |
+| To | Contract Creation | UPISATI |
+| Value | Preneseni ETH | UPISATI |
+| Gas Used | Potrošeni gas | UPISATI |
+| Gas Price | Cijena jedinice gasa | UPISATI |
+| Transaction Fee | Naknada transakcije | UPISATI |
+
+### Usporedba potrošnje gasa
+
+| Mreža | Gas Used za objavu |
+|---|---:|
+| Lokalna mreža – Vježba 4 | 1690252 |
+| Lokalna mreža – Vježba 6 | UPISATI |
+| Sepolia – Vježba 6 | UPISATI |
+
+Gas predstavlja količinu računalnog rada
+potrebnog za izvršavanje pametnog ugovora.
+
+Ako su kod, postavke kompajlera i EVM pravila
+jednaki, potrošnja gasa trebala bi biti
+jednaka ili vrlo slična.
+
+Cijena gasa može biti različita zbog
+uvjeta na mreži.
+
+Stvarna usporedba: UPISATI
+
+### Izračun naknade
+
+Transaction Fee = Gas Used × Gas Price
+
+Ako je Gas Price izražen u Gwei:
+
+Transaction Fee (ETH) =
+Gas Used × Gas Price / 1000000000
+
+Stvarna naknada: UPISATI ETH
+
+---
+
+## 8. Verifikacija izvornog koda
+
+Verifikacija preko Sourcifyja:
+
+```bash
+npx hardhat verify sourcify --network sepolia --build-profile default ADRESA_UGOVORA
+```
+
+GamingRewards konstruktor ne prima argumente.
+
+| Podatak | Vrijednost |
+|---|---|
+| Servis | Sourcify |
+| Status verifikacije | UPISATI |
+| Verificirani ugovor | UPISATI |
+| Blockscout poveznica | UPISATI |
+| Rezultat balanceOf | UPISATI |
+
+Verifikacijom se uspoređuje bytecode dobiven
+kompajliranjem izvornog Solidity koda s
+bytecodeom objavljenog ugovora.
+
+Time se potvrđuje da javno prikazani
+izvorni kod odgovara objavljenom ugovoru.
+
+---
+
+## 9. AI pomoć i prilagodba koda
+
+AI je korišten za prilagodbu primjera iz
+uputa postojećem projektu Gaming Rewards.
+
+Izvršene prilagodbe:
+
+- BodoviUdruge zamijenjen je ugovorom
+  GamingRewards.
+- postaviAdministratora zamijenjen je
+  funkcijom dodajAdministratora.
+- Uklonjen je treći argument funkcije
+  dodijeliBodove jer ga GamingRewards
+  ne koristi.
+- Dodana je provjera Chain ID-a.
+- Dodan je ispis potrošnje gasa i naknade.
+- Objava i verifikacija koriste isti
+  build profile.
+
+Primjer koji nije primjenjiv na moj token:
+
+Referentni ugovor koristi treći argument
+za razlog dodjele bodova.
+
+GamingRewards prema SPEC.md koristi
+samo adresu primatelja i iznos.
+
+Zbog toga nije prihvaćeno kopiranje
+referentnog poziva s tri argumenta.
+
+Greška ili dodatni prijedlog AI-ja
+koji je stvarno odbijen: UPISATI AKO POSTOJI.
+
+Privatni ključ ne smije se upisivati
+u razgovor s AI-jem niti u izvorni kod.
+
+---
+
+## 10. Pitanja za provjeru razumijevanja
+
+### Zašto objava na Sepoliji troši ETH,
+a lokalno testiranje ne troši pravi ETH?
+
+Sepolia je javna testna mreža na kojoj se
+izvršavanje transakcija plaća testnim ETH-om.
+
+Lokalni Hardhat testovi koriste simuliranu
+mrežu i simulirane račune, bez stvarne
+financijske naknade.
+
+### Zašto čitanje salda ne troši gas?
+
+Poziv balanceOf putem eth_call ne mijenja
+stanje blockchaina i ne zahtijeva slanje
+transakcije.
+
+Izvršavanje se simulira na RPC čvoru,
+bez plaćanja transakcijske naknade.
+
+### Zašto objava ugovora troši više gasa
+od dodavanja administratora?
+
+Objava zahtijeva izvršavanje konstruktora
+i pohranjivanje bytecodea ugovora.
+
+Dodavanje administratora mijenja samo
+manji dio stanja postojećeg ugovora.
+
+### Zašto privatni ključ mora ostati tajan?
+
+Osoba koja posjeduje privatni ključ može
+potpisivati transakcije u ime računa.
+
+Ako je ključ vlasničkog računa kompromitiran,
+napadač može izvršavati vlasničke funkcije.
+
+### Što se događa ako ugasim računalo
+nakon objave ugovora na Sepoliji?
+
+Ugovor ostaje dostupan na javnoj testnoj
+mreži jer se njegovo stanje čuva na
+čvorovima mreže.
+
+### Što se događa ako promijenim Solidity
+kod nakon objave ugovora?
+
+Već objavljeni ugovor ostaje nepromijenjen.
+
+Za novu verziju potrebno je objaviti
+novi ugovor i evidentirati novu adresu.
+
+### Što je verifikacija ugovora?
+
+Verifikacija potvrđuje da objavljeni
+bytecode odgovara prikazanom izvornom kodu.
+
+Verifikacija nije jamstvo sigurnosti ugovora.
+
+---
+
+## 11. Završna kontrolna lista
+
+- [ ] Izrađen razvojni MetaMask račun.
+- [ ] Nabavljen Sepolia ETH.
+- [ ] Privatni ključ spremljen u keystore.
+- [ ] RPC URL spremljen u keystore.
+- [ ] Konfigurirana Sepolia mreža.
+- [ ] Svi testovi uspješno izvršeni.
+- [ ] Provjerena lokalna objava.
+- [ ] GamingRewards objavljen na Sepoliji.
+- [ ] Dodijeljeno 10 GPTS članu.
+- [ ] Provjerena transakcija objave.
+- [ ] Provjeren Transfer događaj.
+- [ ] Uspoređena potrošnja gasa.
+- [ ] Izvršena verifikacija ugovora.
+- [ ] Provjeren balanceOf na Blockscoutu.
+- [ ] Ažuriran README.md.
+- [ ] Ažuriran SPEC.md.
+- [ ] Napravljeni Git commitovi.
+- [ ] Projekt objavljen na GitHubu.
+- [ ] Poveznica predana na Merlin.
+
+## 12. Zaključak
+
+Vježba 6 obuhvaća objavu GamingRewards
+tokena na javnoj Ethereum testnoj mreži
+Sepolia, upravljanje tajnim podacima,
+analizu blockchain transakcija i verifikaciju
+izvornog koda.
+
+Konačni rezultati evidentiraju se nakon
+uspješnog izvršavanja svih koraka.
+
+**Status Vježbe 6:** U tijeku.

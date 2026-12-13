@@ -1,9 +1,8 @@
-
 import { network } from "hardhat";
 
-const ADRESA_TOKENA = "0xUPISI_ADRESU_TOKENA";
+const ADRESA_TOKENA = "0xa9ce22e35B1cC57B6188110B9a6EcBDD01A3F5Ab";
 
-const ADRESA_CLANA = "0xUPISI_ADRESU_CLANA";
+const ADRESA_CLANA = "0xE16948056a786Dfe0fAaC18a632e6Cc801b685E1";
 
 const IZNOS = 10n;
 
@@ -48,7 +47,9 @@ console.log("GamingRewards - dodjela bodova");
 console.log("--------------------------------");
 
 console.log("Mreza: Sepolia");
+console.log("Chain ID:", mreza.chainId.toString());
 console.log("Token:", ADRESA_TOKENA);
+console.log("Vlasnik:", vlasnik.address);
 console.log("Clan:", ADRESA_CLANA);
 console.log("Iznos:", IZNOS.toString(), "GPTS");
 
@@ -88,6 +89,12 @@ console.log(
 );
 
 console.log(
+    "Gas price:",
+    ethers.formatUnits(receipt.gasPrice, "gwei"),
+    "Gwei"
+);
+
+console.log(
     "Transaction fee:",
     ethers.formatEther(receipt.fee),
     "ETH"
@@ -122,6 +129,7 @@ for (const log of receipt.logs) {
         console.log("Dogadaj: Transfer");
         console.log("From:", dogadaj.args[0]);
         console.log("To:", dogadaj.args[1]);
+
         console.log(
             "Value:",
             dogadaj.args[2].toString()
