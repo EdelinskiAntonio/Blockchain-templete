@@ -1,13 +1,20 @@
+# Sigurnosni pregled: Gaming Rewards – Vježba 7
 
-# Sigurnosni pregled: Gaming Rewards
-
-**Datum:** 07.12.2026.
+**Datum izvornog pregleda (Vježba 5):** 07.12.2026.
+**Dopuna za Vježbu 7:** 13.12.2026.
 **Projekt:** Gaming Rewards
 **Token:** Gaming Points (GPTS)
 **Pametni ugovor:** contracts/GamingRewards.sol
 **Solidity:** ^0.8.24
 **Biblioteka:** OpenZeppelin Contracts 5.x
-**Razvojno okruženje:** Hardhat 3
+**Razvojno okruženje:** Hardhat 3, Vue 3, Vite, Pinia, ethers.js v6
+**Mreža:** Ethereum Sepolia (chainId 11155111)
+
+## Opseg dokumenta
+
+Odjeljci 1–9 čuvaju rezultate sigurnosnog pregleda pametnog ugovora iz Vježbe 5. Odjeljci 10–16 proširuju pregled na objavu iz Vježbe 6 i web sučelje iz Vježbe 7. Postojeći Solidity ugovor i poslovna pravila K1–K41 nisu predmet izmjene. Brojevi redaka u odjeljcima 1–9 odnose se na izvornu verziju ugovora od 352 retka.
+
+Novi pregled temelji se na pripremljenim datotekama rješenja Vježbe 7; stvarno ponašanje u korisnikovu pregledniku provjerava se zasebno.
 
 ---
 
@@ -445,7 +452,7 @@ kao produkcijska Nagradna trgovina.
 
 ---
 
-## 9. Završni zaključak
+## 9. Zaključak izvornog pregleda – Vježba 5
 
 Pregledom izvornog koda ugovora GamingRewards
 utvrđeno je da postoje provjere vlasničkih,
@@ -489,5 +496,200 @@ blockchain storagea.
 Sigurnosni pregled ne jamči da ugovor nema
 drugih, još neotkrivenih ranjivosti.
 
-Prije objave na javnoj mreži potrebno je
-potvrditi završne rezultate testiranja.
+U trenutku izvornog pregleda završne rezultate testiranja trebalo je potvrditi prije javne objave. Ugovor je u međuvremenu objavljen na Sepoliji; ponovljeni rezultat svih testova i neovisni AI pregled nisu dokumentirani u dostupnim ispisima. Objava sama po sebi ne potvrđuje sigurnost ugovora.
+
+---
+
+## 10. Sigurnosni kontekst Vježbe 6 i Vježbe 7
+
+### Podaci postojećeg ugovora
+
+| Podatak | Vrijednost |
+|---|---|
+| Ugovor | GamingRewards |
+| Adresa ugovora | `0xa9ce22e35B1cC57B6188110B9a6EcBDD01A3F5Ab` |
+| Adresa razvojnog računa / vlasnika | `0xE16948056a786Dfe0fAaC18a632e6Cc801b685E1` |
+| Mreža | Sepolia |
+| Chain ID | 11155111 |
+| Blok objave | 12300979 |
+| Hash transakcije objave | `0x632103fe0eeb4201014abe136f43ac8dfb06285a7b083038233c8f72d237613d` |
+| Status verifikacije izvornog koda | Potrebno potvrditi |
+
+- [Ugovor na Etherscanu](https://sepolia.etherscan.io/address/0xa9ce22e35B1cC57B6188110B9a6EcBDD01A3F5Ab)
+- [Ugovor na Blockscoutu](https://eth-sepolia.blockscout.com/address/0xa9ce22e35B1cC57B6188110B9a6EcBDD01A3F5Ab)
+
+### Upravljanje tajnim podacima
+
+Hardhat koristi konfiguracijske varijable `SEPOLIA_PRIVATE_KEY` i `SEPOLIA_RPC_URL` iz šifriranog keystorea. Frontend ne treba nijednu od njihovih vrijednosti. MetaMask samostalno upravlja ključevima računa u pregledniku.
+
+RPC URL koji sadržava Alchemy API ključ smatra se osjetljivom konfiguracijskom vrijednošću. Tijekom rada API ključ bio je podijeljen u razgovoru s AI-jem. Potrebno ga je regenerirati u Alchemyju i novi RPC URL spremiti u Hardhat keystore, bez zapisivanja u izvorni kod ili dokumentaciju. Regeneracija ključa nije potvrđena.
+
+```bash
+npx hardhat keystore set SEPOLIA_RPC_URL --force
+```
+
+Privatni ključ MetaMaska, seed fraza i lozinka keystorea ne smiju se slati AI-ju niti pohranjivati u Git. API ključ nije isto što i privatni ključ novčanika: njegovo otkrivanje može omogućiti zloupotrebu RPC kvote, ali samo po sebi ne omogućuje potpisivanje transakcija s korisnikova računa.
+
+### Opseg web sučelja
+
+Vježba 7 omogućuje isključivo čitanje salda, korisničke uloge i povijesti dodjela. Ne uvodi slanje transakcija, novo izdavanje tokena, kupnju nagrada ili upravljanje administratorima iz sučelja.
+
+---
+
+## 11. Sigurnosni pregled web sučelja
+
+Sljedeće provjere F1–F12 temelje se na statičkom pregledu pripremljenog koda iz rješenja Vježbe 7. One nisu zamjena za izvršavanje testova u pregledniku.
+
+| Oznaka | Provjera | Nalaz u pripremljenom kodu | Datoteka |
+|---|---|---|---|
+| F1 | Koristi li se ethers v6? | U redu: BrowserProvider i Contract, bez Web3Providera iz v5. | blockchain.js |
+| F2 | Jesu li ethers objekti izvan reaktivnog stanja? | U redu: provider je obična varijabla modula, ugovor je lokalna varijabla. | blockchain.js, novcanik.js |
+| F3 | Provjerava li se chainId prije čitanja? | U redu: provjera u osvjezi() i dohvatiUgovor(). | novcanik.js, blockchain.js |
+| F4 | Koristi li se ugovor bez signera? | U redu: Contract se kreira s providerom. | blockchain.js |
+| F5 | Dolaze li adresa, mreža, blok i ABI iz JSON-a? | U redu: uvoz GamingRewards.json. | blockchain.js |
+| F6 | Traži li se samo dopuštenje za pristup računu? | U redu: eth_requestAccounts; nema slanja transakcija. | blockchain.js, novcanik.js |
+| F7 | Brišu li se stari podaci nakon promjene računa ili mreže? | U redu: ocistiPodatke() i brojač verzija zahtjeva sprječavaju prikaz rezultata zastarjelih zahtjeva. | novcanik.js |
+| F8 | Odbacuje li se provider nakon promjene mreže? | U redu: chainChanged poziva zaboraviProvider() i osvjezi(). | novcanik.js |
+| F9 | Prikazuju li se uloge iz stvarnog stanja ugovora? | U redu: pozivi jeAdministrator() i owner() te provjera salda. | novcanik.js |
+| F10 | Sadržava li pripremljeni frontend tajne vrijednosti? | U redu u pregledanim datotekama; Git povijest nije provjerena. | blockchain.js, novcanik.js, App.vue |
+| F11 | Prikazuje li povijest samo izdavanje GPTS-a? | U redu: Transfer filtriran prema ZeroAddress i sortiran od najnovijeg događaja. | blockchain.js |
+| F12 | Jesu li pogreške vidljive korisniku? | U redu: odvojene poruke za čitanje i povijest, bez prikaza lažnog salda 0. | novcanik.js, App.vue |
+
+Provjere F1–F5 odgovaraju kontrolnom popisu iz uputa za Vježbu 7. Dodatne provjere F6–F12 proširuju pregled na upravljanje stanjem, privatnost i povijest događaja.
+
+### Razdvajanje odgovornosti
+
+| Datoteka | Sigurnosna odgovornost |
+|---|---|
+| `scripts/izvezi-za-sucelje.js` | Provjera mreže, adrese i potvrde objave prije zapisivanja JSON-a. |
+| `frontend/src/ugovori/GamingRewards.json` | Javni podaci potrebni za povezivanje s ugovorom; ne smije sadržavati tajne. |
+| `frontend/src/blockchain.js` | Provider, provjera mreže i ugovor za čitanje. |
+| `frontend/src/stores/novcanik.js` | Obično stanje računa, obrada promjena mreže i računa te zaštita od zastarjelih rezultata. |
+| `frontend/src/App.vue` | Prikaz stanja, upozorenja i javnih podataka bez izravnih ethers poziva. |
+
+---
+
+## 12. Sigurnost izvoza ABI-ja
+
+Skripta `scripts/izvezi-za-sucelje.js` koristi javnu adresu ugovora i hash transakcije objave iz Vježbe 6. Ne koristi `deployContract` i ne objavljuje novi ugovor.
+
+Prije zapisivanja `frontend/src/ugovori/GamingRewards.json` provjerava:
+
+1. Postoji li bytecode na zadanoj adresi (`getCode`).
+2. Je li odabrana Sepolia mreža (chainId 11155111).
+3. Postoji li uspješna potvrda transakcije objave.
+4. Odgovara li adresa iz potvrde upisanoj adresi ugovora.
+5. Sadržava li Hardhat artefakt ABI u obliku niza.
+
+JSON sadrži samo `adresa`, `chainId`, `blokObjave` i `abi`. Smije se spremiti u Git. Skripta ne dokazuje sama da lokalni ABI u cijelosti odgovara objavljenom bytecodeu: zato treba sačuvati artefakt odgovarajuće verzije ugovora i potvrditi verifikaciju izvornog koda.
+
+### Testovi izvoza
+
+Oznake T1–T3 usklađene su sa SPEC.md.
+
+| Test | Scenarij | Očekivani rezultat | Stvarni status |
+|---|---|---|---|
+| T1 | Ispravna adresa i Sepolia | Izvoz JSON-a; chainId 11155111 i blok 12300979. | Potvrditi |
+| T2 | Pogrešna adresa ugovora | Izvoz se prekida prije zapisivanja JSON-a. | Potvrditi |
+| T3 | Pokretanje bez --network sepolia | Izvoz se prekida jer ugovor nije na lokalnoj mreži. | Uspješan |
+
+### T3 – stvarni rezultat terminala
+
+```text
+Mreza: default, chainId: 31337
+An unexpected error occurred:
+
+Error: Nema ugovora na adresi 0xa9ce22e35B1cC57B6188110B9a6EcBDD01A3F5Ab na mrezi default (chainId 31337).
+```
+
+Skripta je prepoznala da ugovor ne postoji na lokalnoj mreži i prekinula izvršavanje. Prema redoslijedu operacija u pripremljenoj skripti zapisivanje JSON-a nije dosegnuto. Ova greška predstavlja očekivani rezultat negativnog testa, a ne grešku u zaštiti.
+
+---
+
+## 13. MetaMask, korisničke uloge i povijest dodjela
+
+### Povezivanje i čitanje
+
+`eth_requestAccounts` traži dopuštenje za pristup javnoj adresi računa. To nije potpis blockchain transakcije. Nakon povezivanja `balanceOf`, `jeAdministrator` i `owner` čitaju stanje ugovora putem providera. Čitanje ne mijenja stanje i korisniku ne naplaćuje gas.
+
+Prilikom promjene mreže stari provider se odbacuje. Prilikom promjene računa ili mreže brišu se stari saldo, uloga i povijest. Brojač verzija sprječava da kasni odgovor prethodnog zahtjeva prepiše aktualno stanje. Na pogrešnoj mreži očekuje se upozorenje s chainId-em 11155111, bez prikaza zastarjelog salda.
+
+### Kontrola pristupa
+
+Uloga prikazana u frontend aplikaciji informativna je i nije sigurnosna granica. Ugovor i dalje sam provodi provjere `msg.sender` i `onlyOwner`. Promjena vrijednosti u Pinia storeu ne daje stvarne ovlasti na blockchainu.
+
+Vlasnik ima ovlast izdavanja tokena i kada `jeAdministrator` vraća false. Zato sučelje provjerava `owner()` zasebno i može prikazati ulogu Administrator (vlasnik), uz stvarni rezultat `jeAdministrator`.
+
+### Integritet povijesti dodjela
+
+Ugovor GamingRewards nema događaj BodoviDodijeljeni ni razlog dodjele. Povijest se čita iz standardnog ERC-20 događaja:
+
+```javascript
+const filter = token.filters.Transfer(ZeroAddress)
+```
+
+Čitaju se samo događaji stvaranja tokena od bloka objave do posljednjeg bloka, u rasponima od 2000 blokova. Spaljivanja nisu dodjele. Razlog se prikazuje kao „Nije zabilježen”, jer ga ugovor ne pohranjuje. Iznosi se pretvaraju u string bez gubitka preciznosti uint256 vrijednosti.
+
+Ako RPC odbije zahtjev, sučelje prikazuje grešku dohvaćanja povijesti umjesto tvrdnje da dodjele ne postoje. Potpunost povijesti potrebno je usporediti s mint događajima na Etherscanu.
+
+---
+
+## 14. Sigurnosni scenariji i testiranje web sučelja
+
+Testove treba izvršiti na lokalno pokrenutom frontendu s MetaMaskom. Niti jedan scenarij ne zahtijeva slanje transakcije na Mainnet ili Sepoliju.
+
+| Test | Scenarij | Očekivani rezultat | Stvarni status |
+|---|---|---|---|
+| T4 | Povezivanje MetaMaska | Dohvaća se javna adresa bez potpisa transakcije. | Potvrditi |
+| T5 | Promjena na Ethereum Mainnet | Upozorenje s očekivanim chainId-em 11155111; saldo i uloga nisu prikazani kao valjani. | Potvrditi |
+| T6 | Povratak na Sepoliju | Podaci se automatski učitavaju, bez osvježavanja stranice. | Potvrditi |
+| T7 | Odabir razvojnog računa | Saldo i uloga odgovaraju stvarnom stanju na lancu. | Potvrditi |
+| T8 | Odabir drugog računa | Adresa, saldo i uloga automatski se mijenjaju. | Potvrditi |
+| T9 | Usporedba salda s Blockscoutom | balanceOf za isti račun daje jednaku vrijednost. | Potvrditi |
+| T10 | Usporedba povijesti s Etherscanom | Broj dodjela jednak je broju Transfer mint događaja. | Potvrditi |
+| T11 | Preglednik bez MetaMaska | Jasna poruka da novčanik nije dostupan. | Potvrditi |
+| T12 | Odbijanje povezivanja | Prikazuje se da je povezivanje odbijeno; nema transakcije. | Potvrditi |
+| T13 | Brza promjena računa ili mreže tijekom čitanja | Stari odgovor ne prepisuje aktualno stanje. | Potvrditi |
+| T14 | Greška RPC-a pri čitanju povijesti | Prikazuje se greška, a ne netočna prazna povijest. | Potvrditi |
+
+T11–T14 dodatne su sigurnosne provjere ovog dokumenta; ne mijenjaju poslovne kriterije K1–K41. Raniji testovi S1–S4 ostaju dio sigurnosnog testiranja Solidity ugovora.
+
+---
+
+## 15. Preostali rizici i mjere zaštite u Vježbi 7
+
+| Rizik | Mjera zaštite | Status |
+|---|---|---|
+| Pogrešna mreža | Provjera chainId-a prije čitanja i nakon promjene mreže. | Implementirano u pripremljenom kodu; test T5–T6 potvrditi. |
+| Pogrešna adresa ili zastarjeli ABI | Automatski izvoz, getCode i provjera potvrde objave; koristiti odgovarajući artefakt. | T3 potvrđen; T1–T2 i verifikaciju potvrditi. |
+| Zastarjeli podaci pri promjeni računa | Brisanje stanja i provjera verzije zahtjeva. | Implementirano; T8 i T13 potvrditi. |
+| Ograničenja ili nedostupnost RPC poslužitelja | Manji rasponi blokova, prikaz greške i ručno osvježavanje. | Implementirano; T14 potvrditi. |
+| Netočni ili nepotpuni podaci RPC-a | Usporedba salda i mint događaja s javnim preglednicima lanca. | T9–T10 potvrditi. |
+| Otkriven RPC API ključ | Regenerirati ključ i spremiti novi URL u keystore. | Potrebno potvrditi regeneraciju. |
+| Nepouzdani dodatak novčanika ili phishing | Koristiti pouzdani MetaMask; ne unositi seed frazu ili privatni ključ u web sučelje. | Operativni rizik. |
+| Nepouzdane ovisnosti | Koristiti lockfile, provjeravati promjene ovisnosti i ne spremati node_modules u Git. | Dodatna preporuka; stanje ovisnosti nije provjereno. |
+| Pogrešna uloga u sučelju | Prikaz temeljiti na owner(), jeAdministrator() i balanceOf(); ovlasti provodi ugovor. | Implementirano; T7–T8 potvrditi. |
+
+Preostali rizici iz Vježbe 5, uključujući gubitak vlasničkog ključa, pouzdanost ovlaštene trgovine i nedostatak validacije nulte adrese administratora, ostaju relevantni. Read-only frontend ih ne uklanja niti mijenja.
+
+---
+
+## 16. Završni status sigurnosnog pregleda – Vježba 7
+
+| Provjera | Status |
+|---|---|
+| Sigurnosni pregled Solidity ugovora P1–P10 | Zadržan iz Vježbe 5: 9 u redu, 1 nedostatak validacije. |
+| Neovisni AI pregled i završno izvršavanje S1–S4 | Nema novog potvrđenog rezultata. |
+| Objava ugovora na Sepoliji | Adresa i podaci objave evidentirani iz Vježbe 6. |
+| Verifikacija izvornog koda | Potvrditi. |
+| Statički pregled pripremljenog frontenda F1–F12 | Proveden nad pripremljenim rješenjem. |
+| Izvoz na pogrešnoj mreži T3 | Uspješan negativni test. |
+| Ostali testovi izvoza T1–T2 | Potvrditi. |
+| Testovi MetaMaska, salda, uloge i povijesti T4–T14 | Potvrditi u pregledniku. |
+| Regeneracija RPC API ključa | Potvrditi. |
+| Slanje transakcija iz web sučelja | Izvan opsega Vježbe 7. |
+
+Vježba 7 uvodi web sučelje za čitanje postojećeg ugovora, bez promjene njegovih ovlasti i poslovnih pravila. Pripremljeni kod odvaja blockchain komunikaciju, upravljanje stanjem i prikaz podataka. Provjera mreže, izvoz ABI-ja i automatsko osvježavanje smanjuju rizik prikaza pogrešnih podataka. Stvarni rezultati preostalih provjera upisuju se nakon testiranja i ne smiju se unaprijed označiti kao uspješni.
+
+**Status sigurnosnog pregleda Vježbe 7:** Statički pregled pripremljenog koda i negativni test T3 dovršeni; preostale provjere potrebno je potvrditi.
+

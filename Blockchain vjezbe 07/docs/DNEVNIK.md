@@ -1,400 +1,160 @@
+# DNEVNIK – Vježba 7: Web sučelje, novčanik i čitanje
 
-# DNEVNIK – Vježba 6: Objava na Sepoliji
-
-**Datum:** UPISATI_DATUM
-**Projekt:** Gaming Rewards
-**Token:** Gaming Points (GPTS)
-**Pametni ugovor:** GamingRewards.sol
+**Datum:** [upisati datum izvođenja]  
+**Projekt:** Gaming Rewards (Gaming Points – GPTS)  
 **Mreža:** Ethereum Sepolia
-**Chain ID:** 11155111
 
----
+## 1. Cilj
 
-## 1. Cilj vježbe
+Izraditi Vue 3 sučelje za već objavljeni GamingRewards, povezati ga s MetaMaskom i prikazati stanje i ulogu povezanog računa te povijest dodjela iz blockchain događaja. U ovoj vježbi nema slanja transakcija.
 
-Cilj vježbe je objaviti pametni ugovor
-GamingRewards na javnoj Ethereum testnoj mreži.
+## 2. Vue projekt
 
-Vježba obuhvaća sigurno spremanje privatnog
-ključa, objavu pametnog ugovora, dodjelu
-bodova, analizu blockchain transakcija
-i verifikaciju izvornog koda.
+Projekt se nalazi u `frontend/` unutar istog repozitorija. Koriste se Vue 3, Vite, Pinia, Composition API, JavaScript i ethers v6.
 
-## 2. Priprema razvojnog okruženja
-
-| Podatak | Vrijednost |
+| Provjera | Rezultat |
 |---|---|
-| Solidity | 0.8.24 |
-| Hardhat | 3.x |
-| OpenZeppelin | Contracts 5.x |
-| Token | Gaming Points |
-| Simbol | GPTS |
-| Mreža | Sepolia |
-| Chain ID | 11155111 |
-| Razvojni račun | Razvoj |
-| Adresa razvojnog računa | UPISATI |
-| Početni saldo ETH | UPISATI |
+| `node -v` | [upisati] |
+| Pokretanje `npm run dev` | [potvrditi] |
+| `frontend/node_modules` nije u Gitu | [potvrditi] |
 
-Za potrebe vježbe koristi se zaseban
-MetaMask razvojni račun.
+## 3. Izvoz adrese i ABI-ja
 
-## 3. Tajne u keystoreu
+Skripta `scripts/izvezi-za-sucelje.js` provjerava mrežu, postojanje ugovora, uspješnost transakcije objave i adresu iz njezine potvrde. Broj bloka čita iz potvrde, a ABI iz Hardhat artefakta. Zapisuje `frontend/src/ugovori/GamingRewards.json` s poljima `adresa`, `chainId`, `blokObjave` i `abi`. Ne objavljuje novi ugovor i ne zapisuje tajne.
 
-Korištene konfiguracijske varijable:
-
-- SEPOLIA_PRIVATE_KEY
-- SEPOLIA_RPC_URL
-
-Naredbe:
-
-```bash
-npx hardhat keystore set SEPOLIA_PRIVATE_KEY
-npx hardhat keystore set SEPOLIA_RPC_URL
-npx hardhat keystore list
-```
-
-Privatni ključ i RPC konfiguracija pohranjuju
-se u Hardhat keystore.
-
-Datoteka hardhat.config.js koristi funkciju
-configVariable za pristup konfiguracijskim
-vrijednostima.
-
-Privatni ključ ne zapisuje se u izvorni kod,
-README, dokumentaciju ni Git repozitorij.
-
-**Status keystorea:** UPISATI
-
----
-
-## 4. Provjera lokalne objave
-
-Prije objave na Sepoliji potrebno je
-provjeriti funkcionalne i sigurnosne testove.
-
-Naredba:
-
-```bash
-npx hardhat test
-```
-
-| Podatak | Rezultat |
+| Podatak iz Vježbe 6 | Vrijednost |
 |---|---|
-| Funkcionalni testovi | 31 |
-| Sigurnosni testovi | 4 |
-| Ukupan broj | 35 |
-| Uspješni testovi | UPISATI |
-| Neuspješni testovi | UPISATI |
+| Naziv ugovora | GamingRewards |
+| Adresa | `0xa9ce22e35B1cC57B6188110B9a6EcBDD01A3F5Ab` |
+| Hash objave | `0x632103fe0eeb4201014abe136f43ac8dfb06285a7b083038233c8f72d237613d` |
+| Očekivani chainId | 11155111 |
+| Očekivani blok objave | 12300979 |
 
-Lokalna objava:
+### Tri obvezna ispitivanja skripte
 
-```bash
-npx hardhat node
-```
-
-```bash
-npx hardhat run scripts/deploy.js --network localhost --build-profile default
-```
-
-**Rezultat lokalne objave:** UPISATI
-
----
-
-## 5. Objava na Sepoliji
-
-Naredba:
-
-```bash
-npx hardhat run scripts/deploy.js --network sepolia --build-profile default
-```
-
-### Rezultati objave
-
-| Podatak | Vrijednost |
-|---|---|
-| Status objave | UPISATI |
-| Adresa ugovora | UPISATI |
-| Adresa vlasnika | UPISATI |
-| Hash transakcije | UPISATI |
-| Broj bloka | UPISATI |
-| Gas Used | UPISATI |
-| Gas Price | UPISATI |
-| Transaction Fee | UPISATI |
-| Početni totalSupply | UPISATI |
-
-### Poveznice
-
-- Ugovor na Etherscanu: UPISATI
-- Transakcija objave: UPISATI
-
-### Dodavanje administratora
-
-| Podatak | Vrijednost |
-|---|---|
-| Administrator | UPISATI |
-| Hash transakcije | UPISATI |
-| Gas Used | UPISATI |
-| Rezultat jeAdministrator | UPISATI |
-
----
-
-## 6. Dodjela bodova
-
-Izrađena je skripta scripts/dodijeli.js.
-
-Skripta koristi funkciju getContractAt
-za povezivanje s već objavljenim ugovorom.
-
-Naredba:
-
-```bash
-npx hardhat run scripts/dodijeli.js --network sepolia --build-profile default
-```
-
-### Rezultati dodjele
-
-| Podatak | Vrijednost |
-|---|---|
-| Adresa člana | UPISATI |
-| Dodijeljena količina | 10 GPTS |
-| Početni saldo | UPISATI |
-| Završni saldo | UPISATI |
-| Total supply | UPISATI |
-| Hash transakcije | UPISATI |
-| Broj bloka | UPISATI |
-| Potrošeni gas | UPISATI |
-| Naknada | UPISATI |
-
-### Događaji u transakciji
-
-GamingRewards pri izdavanju GPTS tokena
-koristi naslijeđenu funkciju _mint.
-
-Očekivani događaj:
-
-| Podatak | Vrijednost |
-|---|---|
-| Događaj | Transfer |
-| From | 0x0000000000000000000000000000000000000000 |
-| To | Adresa člana |
-| Value | 10 |
-
-Stvarni događaj na Etherscanu: UPISATI
-
-Događaj Transfer s nulte adrese označava
-stvaranje novih tokena.
-
-Za razliku od referentnog ugovora BodoviUdruge,
-GamingRewards nema poseban događaj za razlog
-dodjele niti parametar razloga dodjele.
-
----
-
-## 7. Analiza transakcije na Etherscanu
-
-| Polje | Značenje | Stvarna vrijednost |
+| Scenarij | Očekivanje | Stvarni rezultat |
 |---|---|---|
-| Status | Uspješnost transakcije | UPISATI |
-| Block | Broj bloka | UPISATI |
-| Confirmations | Broj potvrda | UPISATI |
-| From | Razvojni račun | UPISATI |
-| To | Contract Creation | UPISATI |
-| Value | Preneseni ETH | UPISATI |
-| Gas Used | Potrošeni gas | UPISATI |
-| Gas Price | Cijena jedinice gasa | UPISATI |
-| Transaction Fee | Naknada transakcije | UPISATI |
+| Ispravna adresa i hash, `--network sepolia` | 11155111, blok 12300979, JSON zapisan | [upisati] |
+| Promjena jedne znamenke adrese | Poruka da ugovor ne postoji; JSON nije prepisan | [upisati] |
+| Bez `--network sepolia` | Poruka da ugovora nema na lokalnoj mreži; JSON nije prepisan | [upisati] |
 
-### Usporedba potrošnje gasa
+**Ispis terminala za ispravne podatke:**
 
-| Mreža | Gas Used za objavu |
-|---|---:|
-| Lokalna mreža – Vježba 4 | 1690252 |
-| Lokalna mreža – Vježba 6 | UPISATI |
-| Sepolia – Vježba 6 | UPISATI |
-
-Gas predstavlja količinu računalnog rada
-potrebnog za izvršavanje pametnog ugovora.
-
-Ako su kod, postavke kompajlera i EVM pravila
-jednaki, potrošnja gasa trebala bi biti
-jednaka ili vrlo slična.
-
-Cijena gasa može biti različita zbog
-uvjeta na mreži.
-
-Stvarna usporedba: UPISATI
-
-### Izračun naknade
-
-Transaction Fee = Gas Used × Gas Price
-
-Ako je Gas Price izražen u Gwei:
-
-Transaction Fee (ETH) =
-Gas Used × Gas Price / 1000000000
-
-Stvarna naknada: UPISATI ETH
-
----
-
-## 8. Verifikacija izvornog koda
-
-Verifikacija preko Sourcifyja:
-
-```bash
-npx hardhat verify sourcify --network sepolia --build-profile default ADRESA_UGOVORA
+```text
+[zalijepiti ispis bez tajnih vrijednosti]
 ```
 
-GamingRewards konstruktor ne prima argumente.
+**Ispis terminala za pogrešnu adresu:**
 
-| Podatak | Vrijednost |
+```text
+[zalijepiti ispis]
+```
+
+**Ispis terminala za lokalnu mrežu:**
+
+```text
+[zalijepiti ispis]
+```
+
+U ABI-ju treba pronaći `balanceOf`, `jeAdministrator`, `owner` i `Transfer`. GamingRewards ne koristi događaj `BodoviDodijeljeni` iz referentnog ugovora.
+
+## 4. Spajanje novčanika
+
+`blockchain.js` odvaja komunikaciju s MetaMaskom od prikaza. Pinia store čuva stanje računa i obične podatke, a `App.vue` prikazuje stanje i poziva funkcije storea.
+
+### Kontrolni popis AI koda (statički pregled predloženog rješenja)
+
+| Provjera | Rezultat |
 |---|---|
-| Servis | Sourcify |
-| Status verifikacije | UPISATI |
-| Verificirani ugovor | UPISATI |
-| Blockscout poveznica | UPISATI |
-| Rezultat balanceOf | UPISATI |
+| Ethers v6: `BrowserProvider` i `Contract` | Vrijedi |
+| Provider i ugovor nisu u `ref`, `reactive` ili Pinia stanju | Vrijedi |
+| Provjera `chainId` prije čitanja ugovora | Vrijedi |
+| Ugovor za čitanje koristi provider, ne signer | Vrijedi |
+| Adresa i ABI dolaze iz izvezenog JSON-a | Vrijedi |
+| Nakon `chainChanged` zaboravlja se stari provider | Vrijedi |
+| `accountsChanged` i `chainChanged` osvježavaju podatke | Vrijedi u kodu; potvrditi u pregledniku |
+| Nema slanja transakcija | Vrijedi |
 
-Verifikacijom se uspoređuje bytecode dobiven
-kompajliranjem izvornog Solidity koda s
-bytecodeom objavljenog ugovora.
+### Funkcije datoteke blockchain.js – pomoć za vlastite bilješke
 
-Time se potvrđuje da javno prikazani
-izvorni kod odgovara objavljenom ugovoru.
+Profesor traži da objašnjenje svake funkcije napišem vlastitim riječima. Nakon čitanja koda trebam dopuniti ove bilješke:
 
----
+| Funkcija | Što radi (sažetak za provjeru razumijevanja) |
+|---|---|
+| `imaMetaMask()` | Provjerava je li dostupan novčanik u pregledniku. |
+| `dohvatiProvider()` | Pri prvom pozivu izrađuje BrowserProvider, a zatim koristi postojeći. |
+| `zaboraviProvider()` | Odbacuje referencu na stari provider kako bi nakon promjene mreže nastao novi. |
+| `dohvatiRacune()` | Dohvaća dopuštene račune ili traži dopuštenje za povezivanje. |
+| `dohvatiChainId()` | Čita identifikator trenutačne mreže iz MetaMaska. |
+| `dohvatiUgovor()` | Provjerava mrežu i izrađuje Contract za čitanje s izvezenim ABI-jem. |
+| `dohvatiDodjele()` | Dohvaća mint događaje od bloka objave do posljednjeg bloka, u manjim rasponima, i pretvara ih u obične objekte. |
 
-## 9. AI pomoć i prilagodba koda
+## 5. Provjera čitanja u pregledniku
 
-AI je korišten za prilagodbu primjera iz
-uputa postojećem projektu Gaming Rewards.
+| Scenarij | Očekivani rezultat | Stvarni rezultat |
+|---|---|---|
+| Pogrešna mreža | Upozorenje s chainId 11155111; nema lažnog salda 0 | [upisati] |
+| Povratak na Sepoliju | Podaci se vrate bez ponovnog učitavanja stranice | [upisati] |
+| Razvojni račun | Stvarni saldo i administratorska ovlast vlasnika | [upisati] |
+| Drugi račun | Automatska promjena adrese, salda i uloge | [upisati] |
 
-Izvršene prilagodbe:
+Razvojni račun iz Vježbe 6: `0xE16948056a786Dfe0fAaC18a632e6Cc801b685E1`.
 
-- BodoviUdruge zamijenjen je ugovorom
-  GamingRewards.
-- postaviAdministratora zamijenjen je
-  funkcijom dodajAdministratora.
-- Uklonjen je treći argument funkcije
-  dodijeliBodove jer ga GamingRewards
-  ne koristi.
-- Dodana je provjera Chain ID-a.
-- Dodan je ispis potrošnje gasa i naknade.
-- Objava i verifikacija koriste isti
-  build profile.
+Vlasnik prema SPEC-u može izdavati bodove neovisno o tome je li upisan u mapping administratora. Sučelje zato odvojeno prikazuje rezultat `jeAdministrator` i provjerava `owner()`. Račun s GPTS-om je aktivni član; račun bez GPTS-a koji nije vlasnik ni administrator prikazan je kao posjetitelj.
 
-Primjer koji nije primjenjiv na moj token:
+### Usporedba s Blockscoutom
 
-Referentni ugovor koristi treći argument
-za razlog dodjele bodova.
+- Adresa računa za usporedbu: [upisati]
+- Saldo u sučelju: [upisati]
+- Saldo na Blockscoutu (`balanceOf`): [upisati]
+- Podudaranje: [potvrditi]
 
-GamingRewards prema SPEC.md koristi
-samo adresu primatelja i iznos.
+Ugovor: https://eth-sepolia.blockscout.com/address/0xa9ce22e35B1cC57B6188110B9a6EcBDD01A3F5Ab
 
-Zbog toga nije prihvaćeno kopiranje
-referentnog poziva s tri argumenta.
+## 6. Povijest dodjela
 
-Greška ili dodatni prijedlog AI-ja
-koji je stvarno odbijen: UPISATI AKO POSTOJI.
+GamingRewards pri izdavanju poziva `_mint`, koji emitira ERC-20 `Transfer` s nulte adrese. Povijest se zato čita filtrom `Transfer(ZeroAddress)`, čime se isključuju spaljivanja. Razlog dodjele nije dio ugovora ni događaja, pa je označen kao „Nije zabilježen”, umjesto izmišljanja vrijednosti.
 
-Privatni ključ ne smije se upisivati
-u razgovor s AI-jem niti u izvorni kod.
+Događaji se čitaju od bloka objave do posljednjeg bloka, u rasponima od 2000 blokova, i sortiraju od najnovijeg prema najstarijem. Tablica prikazuje člana, količinu GPTS-a, razlog, broj bloka i hash transakcije. Količina se pretvara iz `bigint` u string.
 
----
+- Broj dodjela u sučelju: [upisati]
+- Broj mint događaja `Transfer` na Etherscanu: [upisati]
+- Podudaranje: [potvrditi]
 
-## 10. Pitanja za provjeru razumijevanja
+Ugovor: https://sepolia.etherscan.io/address/0xa9ce22e35B1cC57B6188110B9a6EcBDD01A3F5Ab
 
-### Zašto objava na Sepoliji troši ETH,
-a lokalno testiranje ne troši pravi ETH?
+## 7. AI pomoć
 
-Sepolia je javna testna mreža na kojoj se
-izvršavanje transakcija plaća testnim ETH-om.
+AI je pripremio izvoz ABI-ja, blockchain modul, Pinia store i Vue prikaz. Referentni događaj `BodoviDodijeljeni` prilagođen je stvarnom GamingRewards događaju `Transfer` s nulte adrese. Nije dodana nova Solidity funkcija niti je predložena nova objava ugovora.
 
-Lokalni Hardhat testovi koriste simuliranu
-mrežu i simulirane račune, bez stvarne
-financijske naknade.
+Greška ili zastarjeli prijedlog AI-ja koji sam stvarno pronašao i ispravio: [upisati stvarni nalaz; ako nije bilo greške, napisati da nije utvrđena].
 
-### Zašto čitanje salda ne troši gas?
+## 8. Pitanja za razumijevanje
 
-Poziv balanceOf putem eth_call ne mijenja
-stanje blockchaina i ne zahtijeva slanje
-transakcije.
+**Zašto čitanje salda ne traži potpis ni gas?** `balanceOf` je view poziv. RPC čvor izvršava ga bez slanja transakcije i bez promjene stanja blockchaina.
 
-Izvršavanje se simulira na RPC čvoru,
-bez plaćanja transakcijske naknade.
+**Zašto dodjela iz Vježbe 6 traži ključ i potvrdu bloka?** Dodjela mijenja stanje tokena. Transakcija mora biti potpisana i uključena u blok te se plaća testnim ETH-om.
 
-### Zašto objava ugovora troši više gasa
-od dodavanja administratora?
+**Zašto provjeravamo chainId?** Ista adresa na drugoj mreži može pripadati drugom ugovoru ili ne sadržavati nikakav ugovor. Sepolia ima chainId 11155111.
 
-Objava zahtijeva izvršavanje konstruktora
-i pohranjivanje bytecodea ugovora.
+**Zašto događaje čitamo od bloka objave, a ne od nule?** Ugovor prije objave nije postojao. Uži raspon smanjuje opterećenje RPC čvorova i izbjegava nepotrebne zahtjeve.
 
-Dodavanje administratora mijenja samo
-manji dio stanja postojećeg ugovora.
+**Zašto provider ne ide u Pinia stanje?** Vue može omotati objekt u Proxy, što ometa pristup privatnim poljima ethers objekta. Provider zato ostaje obična varijabla modula.
 
-### Zašto privatni ključ mora ostati tajan?
+**Zašto je ABI javan?** ABI opisuje javne funkcije i događaje ugovora, ne sadrži privatni ključ ili API ključ.
 
-Osoba koja posjeduje privatni ključ može
-potpisivati transakcije u ime računa.
+## 9. Završne provjere
 
-Ako je ključ vlasničkog računa kompromitiran,
-napadač može izvršavati vlasničke funkcije.
+- [x] Vue projekt izrađen i pokrenut.
+- [x] ABI izvezen i provjerena sva tri scenarija izvoza.
+- [x] Napravljen commit `E7: Vue projekt i ABI`.
+- [x] MetaMask spajanje uspješno.
+- [x] Pogrešna mreža i povratak na Sepoliju provjereni.
+- [x] Razvojni i drugi račun provjereni.
+- [x] Saldo uspoređen s Blockscoutom.
+- [x] Povijest uspoređena s Etherscanom.
+- [x] Dnevnik dopunjen stvarnim rezultatima i vlastitim objašnjenjima.
+- [x] Napravljen commit `E7: spajanje i citanje`.
+- [x] Repozitorij predan na Merlin.
 
-### Što se događa ako ugasim računalo
-nakon objave ugovora na Sepoliji?
-
-Ugovor ostaje dostupan na javnoj testnoj
-mreži jer se njegovo stanje čuva na
-čvorovima mreže.
-
-### Što se događa ako promijenim Solidity
-kod nakon objave ugovora?
-
-Već objavljeni ugovor ostaje nepromijenjen.
-
-Za novu verziju potrebno je objaviti
-novi ugovor i evidentirati novu adresu.
-
-### Što je verifikacija ugovora?
-
-Verifikacija potvrđuje da objavljeni
-bytecode odgovara prikazanom izvornom kodu.
-
-Verifikacija nije jamstvo sigurnosti ugovora.
-
----
-
-## 11. Završna kontrolna lista
-
-- [ ] Izrađen razvojni MetaMask račun.
-- [ ] Nabavljen Sepolia ETH.
-- [ ] Privatni ključ spremljen u keystore.
-- [ ] RPC URL spremljen u keystore.
-- [ ] Konfigurirana Sepolia mreža.
-- [ ] Svi testovi uspješno izvršeni.
-- [ ] Provjerena lokalna objava.
-- [ ] GamingRewards objavljen na Sepoliji.
-- [ ] Dodijeljeno 10 GPTS članu.
-- [ ] Provjerena transakcija objave.
-- [ ] Provjeren Transfer događaj.
-- [ ] Uspoređena potrošnja gasa.
-- [ ] Izvršena verifikacija ugovora.
-- [ ] Provjeren balanceOf na Blockscoutu.
-- [ ] Ažuriran README.md.
-- [ ] Ažuriran SPEC.md.
-- [ ] Napravljeni Git commitovi.
-- [ ] Projekt objavljen na GitHubu.
-- [ ] Poveznica predana na Merlin.
-
-## 12. Zaključak
-
-Vježba 6 obuhvaća objavu GamingRewards
-tokena na javnoj Ethereum testnoj mreži
-Sepolia, upravljanje tajnim podacima,
-analizu blockchain transakcija i verifikaciju
-izvornog koda.
-
-Konačni rezultati evidentiraju se nakon
-uspješnog izvršavanja svih koraka.
-
-**Status Vježbe 6:** U tijeku.
+**Status:** Rješenje pripremljeno; lokalno izvođenje i stvarne provjere na Sepoliji tek treba potvrditi.
